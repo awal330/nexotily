@@ -1,1 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexotily — free online productivity tools for writing, images, documents, SEO and job search.">
+  <meta name="theme-color" content="#155eef">
+  <title>Nexotily — Smart Tools. Smarter You.</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Nexotily home">
+      <span class="brand-mark">N</span><span><b>Nexotily</b><small>Smart Tools. Smarter You.</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav id="mainNav"><a href="#tools">Tools</a><a href="#jobs">Job Search</a><a href="#about">About</a></nav>
+  </header>
 
+  <main>
+    <div class="ad-slot ad-header" data-ad-slot="header"><span>Advertisement</span></div>
+    <section class="hero">
+      <div class="eyebrow">FREE ONLINE PRODUCTIVITY TOOLS</div>
+      <h1>Smart tools for your <span>everyday work.</span></h1>
+      <p>Write faster, manage files, optimize websites and explore global job opportunities — all in one place.</p>
+      <a class="primary-btn" href="#tools">Explore all tools <span>→</span></a>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="mini-card">✦ &nbsp; Work smarter</div></div>
+    </section>
+
+    <section class="search-wrap" aria-label="Search tools">
+      <label class="search-box"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search for a tool..." autocomplete="off"><kbd>⌘ K</kbd></label>
+    </section>
+
+    <section class="content-section" id="tools">
+      <div class="section-heading"><div><div class="eyebrow">YOUR DIGITAL TOOLKIT</div><h2>Explore our tools</h2></div><span id="toolCount" class="muted"></span></div>
+      <div class="ad-slot" data-ad-slot="home-top"><span>Advertisement</span></div>
+      <div id="toolGroups"></div>
+      <div class="ad-slot" data-ad-slot="home-bottom"><span>Advertisement</span></div>
+    </section>
+
+    <section class="job-section" id="jobs">
+      <div class="section-heading"><div><div class="eyebrow">CAREER OPPORTUNITIES</div><h2>Global Job Search</h2><p class="muted">Search public job listings from multiple sources.</p></div></div>
+      <div class="job-search"><input id="jobQuery" placeholder="Job title or keyword"><input id="jobLocation" placeholder="Location (optional)"><button id="jobSearchBtn" class="primary-btn">Search jobs</button></div>
+      <div id="jobStatus" class="muted" role="status"></div><div id="jobResults" class="job-results"></div>
+    </section>
+
+    <section class="resume-section">
+      <div><div class="eyebrow">CAREER TOOL</div><h2>Create a professional resume</h2><p class="muted">Prepare your resume in your browser. Your entries stay on your device unless you choose to export them.</p></div>
+      <a class="secondary-btn" href="/tools/resume-maker.html">Open Resume Maker →</a>
+    </section>
+
+    <section class="about-section" id="about"><div class="eyebrow">ABOUT NEXOTILY</div><h2>Useful tools. Less friction.</h2><p>Nexotily brings practical online utilities together in one simple, responsive workspace.</p></section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark">N</span><b>Nexotily</b></div>
+    <div class="footer-links"><a href="/about-us.html">About Us</a><a href="/contact-us.html">Contact Us</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/disclaimer.html">Disclaimer</a></div>
+    <small>© <span id="year"></span> Nexotily. All rights reserved.</small>
+  </footer>
+  <script src="/js/config.js"></script><script src="/js/tools-data.js"></script><script src="/js/app.js"></script>
+</body>
+</html>
