@@ -4,3 +4,102 @@
 @media(max-width:850px){.resume-workspace{grid-template-columns:1fr}.resume-preview-panel{position:static}.resume-paper{max-width:620px}.jobs-globe{flex-basis:210px;height:220px}.globe-core{width:120px;height:120px;font-size:60px}.globe-ring{width:190px;height:190px}.ring-two{height:220px;width:155px}.jobs-search-form{grid-template-columns:1fr 1fr}.jobs-search-form .primary-btn{grid-column:1/-1}.resume-promo{margin-left:22px;margin-right:22px}}
 @media(max-width:600px){.career-page .site-header{height:74px;padding:0 17px}.career-page .brand-logo{width:165px;height:58px}.career-page .site-header nav{display:flex;gap:12px;font-size:10px}.career-page .site-header nav a{font-size:10px}.career-page .ad-slot{margin:18px 20px}.career-shell{padding:36px 14px 48px}.career-heading{margin-bottom:25px}.career-heading h1{font-size:36px;letter-spacing:-1.4px}.career-heading>p{font-size:13px}.resume-workspace{gap:15px}.resume-editor{padding:16px;border-radius:13px}.workspace-title h2,.preview-top h2{font-size:19px}.form-grid{grid-template-columns:1fr;gap:12px}.resume-field.full{grid-column:auto}.form-section{padding:19px 0}.resume-preview-panel{padding:15px;border-radius:13px}.resume-paper{min-height:560px;padding:24px 19px}.editor-actions>*{flex:1}.jobs-hero{padding:53px 20px 75px}.jobs-hero-inner{display:block}.jobs-copy h1{font-size:42px;letter-spacing:-1.6px}.jobs-copy>p{font-size:13px}.jobs-trust{gap:9px;font-size:9px}.jobs-globe{position:absolute;right:-82px;bottom:-45px;opacity:.22;width:190px;height:190px}.jobs-search-wrap{padding:0 13px;margin-top:-36px}.jobs-search-card{padding:17px;border-radius:13px}.search-card-heading h2{font-size:17px}.jobs-search-form{grid-template-columns:1fr;gap:9px}.jobs-search-form .primary-btn{grid-column:auto;width:100%}.job-input{height:48px}.quick-searches{gap:6px}.job-results-section{padding:0 14px 40px;margin-top:40px}.results-heading{align-items:flex-start;flex-direction:column;gap:10px}.results-heading h2{font-size:23px}.job-filter-bar{align-items:flex-start;flex-direction:column;gap:13px}.filter-group{align-items:flex-start;flex-direction:column;gap:7px}.job-results-grid{grid-template-columns:1fr}.resume-promo{margin:0 14px 40px;padding:20px;align-items:flex-start;flex-wrap:wrap}.resume-promo .primary-btn{width:100%}.career-page footer{padding:25px 18px}.career-page .footer-brand .brand-logo{width:145px}}
 @media print{body.resume-page{background:#fff!important}.resume-page .site-header,.resume-page .ad-slot,.resume-page footer,.resume-page .career-heading,.resume-page .resume-editor,.resume-page .preview-top,.resume-page .preview-actions,.resume-page .career-bottom-note{display:none!important}.resume-page .career-shell{padding:0;margin:0;max-width:none}.resume-page .resume-workspace{display:block}.resume-page .resume-preview-panel{display:block;position:static;border:0;padding:0;background:#fff;box-shadow:none}.resume-page .resume-paper{display:block;max-width:none;min-height:0;margin:0;padding:12mm;border:0;box-shadow:none}.resume-page .paper-empty{display:none!important}.resume-page .paper-section,.resume-page .paper-item{break-inside:avoid}.resume-page .resume-paper .paper-header h2{font-size:22pt}.resume-page .resume-paper .paper-section h3{font-size:9pt}.resume-page .resume-paper .paper-section p{font-size:9pt}.resume-page .resume-paper .paper-contact{font-size:8pt}}
+
+/* Nexotily Global Job Search - UI improvements */
+.jobs-page .job-filter-bar {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.jobs-page .filter-group {
+  min-width: 0;
+}
+
+.jobs-page .filter-chip {
+  min-height: 35px;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.jobs-page .filter-chip:hover {
+  border-color: #9bbaff;
+  color: #155eef;
+}
+
+.jobs-page #countryFilter {
+  min-height: 38px;
+  min-width: 175px;
+  cursor: pointer;
+}
+
+.jobs-page .job-result-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jobs-page .job-result-card .job-desc {
+  flex: 1;
+}
+
+.jobs-page .job-card-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 13px;
+  background: #155eef;
+  color: #fff;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+.jobs-page .job-card-footer a:hover {
+  background: #104ac4;
+}
+
+.jobs-page .job-input:focus-within {
+  border-color: #7da7ff;
+  box-shadow: 0 0 0 3px #155eef12;
+}
+
+.jobs-page .jobs-search-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  .jobs-page .job-filter-bar {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .jobs-page .filter-group {
+    width: 100%;
+  }
+
+  .jobs-page .filter-chips {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .jobs-page .filter-chip {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+  }
+
+  .jobs-page #countryFilter {
+    width: 100%;
+    max-width: none;
+    min-height: 43px;
+  }
+
+  .jobs-page .job-card-footer {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .jobs-page .job-card-footer a {
+    padding: 10px 13px;
+  }
+}
