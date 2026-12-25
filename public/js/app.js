@@ -1,5 +1,5 @@
 (() => {
- const groups = window.NEXOTILY_TOOL_GROUPS || [];
+ const groups = (window.NEXOTILY_TOOL_GROUPS || []).filter(g => g.name !== 'Career');
  const root = document.getElementById('toolGroups');
  if (!root) return;
  const all = groups.flatMap(g => g.tools);
