@@ -14,11 +14,11 @@ export async function onRequestGet({ request }) {
     let list = data.jobs || data.data || [];
     return list.map(job => ({
       title: job.title || job.position || "",
-      company: job.company_name || job.company || "",
-      location: job.candidate_required_location || job.location || job.jobLocation || "Remote",
-      url: job.url || job.job_url || "",
+      company: job.company_name || job.companyName || job.company || "",
+      location: job.candidate_required_location || job.location || job.jobLocation || job.jobGeo || "Remote",
+      url: job.url || job.job_url || job.jobUrl || "",
       source: source.name,
-      description: job.description || ""
+      description: job.description || job.jobDescription || ""
     }));
   }));
   const jobs = settled.flatMap(result => result.status === "fulfilled" ? result.value : [])
