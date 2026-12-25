@@ -247,6 +247,17 @@ window.NEXOTILY_TOOL_GROUPS = [
     ]
   },
   {
+    "name": "PDF Utilities",
+    "tools": [
+      {
+        "name": "PDF Page Counter",
+        "icon": "🔢",
+        "desc": "Count pages in a PDF document.",
+        "slug": "pdf-page-counter"
+      }
+    ]
+  },
+  {
     "name": "Career",
     "tools": [
       {

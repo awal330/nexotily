@@ -15,7 +15,7 @@
      const grid = document.createElement('div'); grid.className='tool-grid';
      matches.forEach(t => {
        const a=document.createElement('a'); a.className='tool-card';
-       a.href = t.slug==='resume-maker' ? '/tools/resume-maker.html' : t.slug==='job-search' ? '#jobs' : '/tools/'+t.slug+'.html';
+       a.href = '/tools/'+t.slug+'.html';
        const icon=document.createElement('span'); icon.className='tool-icon'; icon.textContent=t.icon;
        const copy=document.createElement('span'); const b=document.createElement('b'); b.textContent=t.name; const small=document.createElement('small'); small.textContent=t.desc;
        copy.append(b,small); a.append(icon,copy); grid.append(a);
