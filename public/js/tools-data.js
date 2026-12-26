@@ -256,4 +256,16 @@ window.NEXOTILY_TOOL_GROUPS = [
         "slug": "pdf-page-counter"
       }
     ]
+  }
+    ,
+  {
+    "name": "Career",
+    "tools": [
+      {
+        "name": "Career Portal",
+        "icon": "💼",
+        "desc": "Explore global job opportunities with advanced search and filters.",
+        "slug": "career-portal"
+      }
+    ]
   };
