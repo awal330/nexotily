@@ -256,16 +256,4 @@ window.NEXOTILY_TOOL_GROUPS = [
         "slug": "pdf-page-counter"
       }
     ]
-  },
-  {
-    "name": "Career",
-    "tools": [
-      {
-        "name": "Global Job Search",
-        "icon": "🌍",
-        "desc": "Search listings from multiple job feeds.",
-        "slug": "job-search"
-      }
-    ]
-  }
-];
+  };
