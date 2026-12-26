@@ -4,3 +4,5 @@ pages_build_output_dir = "./public"
 
 # In Cloudflare Pages dashboard, add a Workers AI binding named AI.
 # Do not add API keys to public files.
+[ai]
+binding = "AI"
