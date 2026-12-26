@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
   };
   const prompt = (instructions[task] || instructions.rewrite) + "\n\n" + input;
   try {
-    const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
       messages: [{ role: "system", content: "You are a helpful writing assistant. Do not invent factual claims." }, { role: "user", content: prompt }]
     });
     return Response.json({ result: result.response || result.output || JSON.stringify(result) });
