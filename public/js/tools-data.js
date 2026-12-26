@@ -246,6 +246,7 @@ window.NEXOTILY_TOOL_GROUPS = [
       }
     ]
   },
+
   {
     "name": "PDF Utilities",
     "tools": [
@@ -256,8 +257,7 @@ window.NEXOTILY_TOOL_GROUPS = [
         "slug": "pdf-page-counter"
       }
     ]
-  }
-    ,
+  },
   {
     "name": "Career",
     "tools": [
@@ -268,4 +268,6 @@ window.NEXOTILY_TOOL_GROUPS = [
         "slug": "career-portal"
       }
     ]
-  };
+  }
+];
+
