@@ -17,7 +17,9 @@ export async function onRequestPost({ request, env }) {
     const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
       messages: [{ role: "system", content: "You are a helpful writing assistant. Do not invent factual claims." }, { role: "user", content: prompt }]
     });
-    return Response.json({ result: result.response || result.output || JSON.stringify(result) });
+    return Response.json({
+  result: result.choices?.[0]?.message?.content || result.response || result.output || "No response generated."
+});
   } catch (error) {
   console.error("Workers AI Error:", error);
   return Response.json({
