@@ -32,9 +32,11 @@
        a.className = 'tool-card';
 
        // Global Job Search opens the new standalone Career Portal.
-       a.href = t.slug === 'job-search'
-         ? '/global-job-search.html'
-         : '/tools/' + encodeURIComponent(t.slug) + '.html';
+       a.href = t.slug === 'career-portal'
+  ? '/global-job-search.html'
+  : t.slug === 'job-search'
+    ? '/global-job-search.html'
+    : '/tools/' + encodeURIComponent(t.slug) + '.html';
 
        const icon = document.createElement('span');
        icon.className = 'tool-icon';
