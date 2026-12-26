@@ -9,7 +9,7 @@ export async function onRequestPost({ request, env }) {
   email: "Write exactly ONE complete, polished, professional email. Include a suitable subject line and email body. Do not provide multiple options, alternatives, explanations, or introductory comments. Use plain text only.",
   rewrite: "Rewrite the following text clearly and professionally while preserving its original meaning. Return only the rewritten text.",
   summarize: "Summarize the following text in concise, clearly organized plain-text bullet points.",
-  caption: "Create three concise, engaging social media captions. Label them Option 1, Option 2, and Option 3.",
+  caption: "Create exactly three short, professional and engaging social media captions based only on the user's topic. Do not invent offers, discounts, services, guarantees, contact instructions or business claims. Use natural language. Label them Option 1, Option 2 and Option 3. Plain text only. Do not use Markdown, asterisks or hashtags unless requested.",
   title: "Suggest ten engaging and relevant blog titles in a numbered plain-text list."
 };
   const prompt = (instructions[task] || instructions.rewrite) + "\n\n" + input;
