@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <meta name="description" content="Discover global career opportunities with Nexotily. Search jobs by title, skills, company, country and work style.">
+  <meta name="robots" content="index, follow">
+
+  <title>Global Career Portal — Find Your Next Job | Nexotily</title>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/global-job-portal.css">
+
+  <meta property="og:title" content="Global Career Portal — Nexotily">
+  <meta property="og:description" content="Explore global jobs, remote opportunities and career possibilities.">
+  <meta property="og:type" content="website">
+</head>
+
+<body class="global-portal-page">
+
+<header class="site-header portal-header">
+  <a class="brand" href="/" aria-label="Nexotily Home">
+    <img src="/images/nexotily-logo.png" alt="Nexotily" class="brand-logo">
+  </a>
+
+  <nav class="portal-nav" aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/global-job-search.html" class="active">Find Jobs</a>
+    <a href="/tools/resume-maker.html">Resume Maker</a>
+    <a href="/about-us.html">About</a>
+  </nav>
+</header>
+
+<div class="ad-slot" data-ad-slot="career-top">
+  <span>Advertisement</span>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="portal-hero">
+    <div class="portal-hero-content">
+      <div class="portal-eyebrow">
+        <span class="portal-eyebrow-dot"></span>
+        YOUR GLOBAL CAREER STARTS HERE
+      </div>
+
+      <h1>
+        Discover opportunities.
+        <span>Build your future.</span>
+      </h1>
+
+      <p>
+        Explore career opportunities from multiple public job platforms.
+        Find your next role, wherever you are in the world.
+      </p>
+
+      <div class="portal-hero-points">
+        <span>✓ Multiple job sources</span>
+        <span>✓ Global opportunities</span>
+        <span>✓ Remote-friendly search</span>
+      </div>
+    </div>
+
+    <div class="portal-hero-visual" aria-hidden="true">
+      <div class="portal-orbit orbit-one"></div>
+      <div class="portal-orbit orbit-two"></div>
+      <div class="portal-globe">🌐</div>
+      <div class="portal-float-card float-card-one">
+        <span>🌍</span>
+        <div>
+          <strong>Global Jobs</strong>
+          <small>Explore worldwide</small>
+        </div>
+      </div>
+      <div class="portal-float-card float-card-two">
+        <span>💻</span>
+        <div>
+          <strong>Remote Work</strong>
+          <small>Work from anywhere</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="portal-search-section">
+    <div class="portal-search-card">
+
+      <div class="portal-section-heading">
+        <div>
+          <span class="portal-label">JOB SEARCH</span>
+          <h2>Find the right opportunity</h2>
+          <p>Search by job title, skills, company or location.</p>
+        </div>
+        <span class="portal-search-icon">⌕</span>
+      </div>
+
+      <form id="jobSearchForm" class="portal-search-form">
+
+        <label class="portal-field">
+          <span class="portal-field-icon">⌕</span>
+          <span class="portal-field-content">
+            <small>KEYWORDS</small>
+            <input
+              type="search"
+              id="jobQuery"
+              placeholder="Job title or skills"
+              autocomplete="off"
+              aria-label="Search by job title or skills"
+            >
+          </span>
+        </label>
+
+        <label class="portal-field">
+          <span class="portal-field-icon">⌖</span>
+          <span class="portal-field-content">
+            <small>LOCATION</small>
+            <input
+              type="search"
+              id="jobLocation"
+              placeholder="City, country or remote"
+              autocomplete="off"
+              aria-label="Search by location"
+            >
+          </span>
+        </label>
+
+        <label class="portal-field">
+          <span class="portal-field-icon">▤</span>
+          <span class="portal-field-content">
+            <small>COMPANY</small>
+            <input
+              type="search"
+              id="companySearch"
+              placeholder="Company name"
+              autocomplete="off"
+              aria-label="Search by company"
+            >
+          </span>
+        </label>
+
+        <button type="submit" id="jobSearchBtn" class="portal-search-button">
+          Search Jobs <span>→</span>
+        </button>
+
+      </form>
+
+      <div class="portal-popular-searches">
+        <span>Popular searches:</span>
+        <button type="button" data-query="Software Engineer">Software Engineer</button>
+        <button type="button" data-query="Marketing">Marketing</button>
+        <button type="button" data-query="Customer Support">Customer Support</button>
+        <button type="button" data-query="Graphic Designer">Designer</button>
+        <button type="button" data-query="Data Analyst">Data Analyst</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="portal-results-section">
+
+    <div class="portal-results-heading">
+      <div>
+        <span class="portal-label">CAREER OPPORTUNITIES</span>
+        <h2>Explore available jobs</h2>
+        <p id="jobStatus" role="status" aria-live="polite">
+          Search to discover opportunities from our connected job sources.
+        </p>
+      </div>
+
+      <div class="portal-results-counter" id="resultsCount">
+        Ready to search
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="portal-filter-panel">
+
+      <div class="portal-filter-group">
+        <label for="countryFilter">Country / Region</label>
+        <select id="countryFilter">
+          <option value="all">All countries</option>
+          <option value="Bangladesh">Bangladesh</option>
+          <option value="United States">United States</option>
+          <option value="United Kingdom">United Kingdom</option>
+          <option value="Canada">Canada</option>
+          <option value="Australia">Australia</option>
+          <option value="Germany">Germany</option>
+          <option value="India">India</option>
+          <option value="France">France</option>
+          <option value="Netherlands">Netherlands</option>
+          <option value="Singapore">Singapore</option>
+          <option value="United Arab Emirates">United Arab Emirates</option>
+          <option value="Pakistan">Pakistan</option>
+          <option value="Worldwide">Worldwide</option>
+        </select>
+      </div>
+
+      <div class="portal-filter-group">
+        <label for="workStyleFilter">Work style</label>
+        <select id="workStyleFilter">
+          <option value="all">All work styles</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="on-site">On-site</option>
+        </select>
+      </div>
+
+      <div class="portal-filter-group">
+        <label for="employmentFilter">Employment type</label>
+        <select id="employmentFilter">
+          <option value="all">All employment types</option>
+          <option value="full-time">Full-time</option>
+          <option value="part-time">Part-time</option>
+          <option value="contract">Contract / Freelance</option>
+        </select>
+      </div>
+
+      <button type="button" id="clearJobFilters" class="portal-clear-filters">
+        Clear filters
+      </button>
+
+    </div>
+
+    <!-- JOB RESULTS -->
+    <div id="jobResults" class="portal-job-grid">
+
+      <div class="portal-empty-state">
+        <div class="portal-empty-icon">⌕</div>
+        <h3>Your next opportunity starts here</h3>
+        <p>Enter your search details above to explore available jobs.</p>
+      </div>
+
+    </div>
+
+    <div class="portal-load-more">
+      <button
+        type="button"
+        id="loadMoreJobs"
+        class="portal-load-more-button"
+        hidden
+      >
+        Load More Jobs <span>↓</span>
+      </button>
+    </div>
+
+    <p class="portal-disclaimer">
+      Job listings are collected from external public job sources.
+      Nexotily does not directly employ candidates or guarantee job availability.
+      Always verify the employer, requirements and application details
+      on the original listing website.
+    </p>
+
+  </section>
+
+  <!-- RESUME PROMOTION -->
+  <section class="portal-resume-promo">
+    <div class="portal-promo-icon">✧</div>
+
+    <div class="portal-promo-content">
+      <span class="portal-label">PREPARE FOR YOUR NEXT STEP</span>
+      <h2>Make your application stand out.</h2>
+      <p>Create a professional resume before applying for your next opportunity.</p>
+    </div>
+
+    <a href="/tools/resume-maker.html" class="portal-promo-button">
+      Create Your Resume →
+    </a>
+  </section>
+
+</main>
+
+<div class="ad-slot" data-ad-slot="career-bottom">
+  <span>Advertisement</span>
+</div>
+
+<footer class="portal-footer">
+  <div class="footer-brand">
+    <a href="/">
+      <img src="/images/nexotily-logo.png" alt="Nexotily" class="brand-logo">
+    </a>
+  </div>
+
+  <div class="footer-links">
+    <a href="/about-us.html">About Us</a>
+    <a href="/contact-us.html">Contact Us</a>
+    <a href="/privacy-policy.html">Privacy Policy</a>
+    <a href="/disclaimer.html">Disclaimer</a>
+  </div>
+
+  <small>
+    © <span id="year"></span> Nexotily. All rights reserved.
+  </small>
+</footer>
+
+<script src="/js/global-job-portal.js" defer></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
