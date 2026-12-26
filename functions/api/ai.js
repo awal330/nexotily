@@ -6,12 +6,12 @@ export async function onRequestPost({ request, env }) {
   const input = String(body.text || "").slice(0, 12000);
   if (!input.trim()) return Response.json({ error: "Please provide text." }, { status: 400 });
   const instructions = {
-    email: "Write a clear, professional email based on this request:",
-    rewrite: "Rewrite the following text clearly while preserving its meaning:",
-    summarize: "Summarize the following text in concise bullet points:",
-    caption: "Create three concise social media caption options for this topic:",
-    title: "Suggest ten useful, engaging blog titles for this topic:"
-  };
+  email: "Write exactly ONE complete, polished, professional email. Include a suitable subject line and email body. Do not provide multiple options, alternatives, explanations, or introductory comments. Use plain text only.",
+  rewrite: "Rewrite the following text clearly and professionally while preserving its original meaning. Return only the rewritten text.",
+  summarize: "Summarize the following text in concise, clearly organized plain-text bullet points.",
+  caption: "Create three concise, engaging social media captions. Label them Option 1, Option 2, and Option 3.",
+  title: "Suggest ten engaging and relevant blog titles in a numbered plain-text list."
+};
   const prompt = (instructions[task] || instructions.rewrite) + "\n\n" + input;
   try {
     const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
