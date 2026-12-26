@@ -19,6 +19,9 @@ export async function onRequestPost({ request, env }) {
     });
     return Response.json({ result: result.response || result.output || JSON.stringify(result) });
   } catch (error) {
-    return Response.json({ error: "AI request failed. Check the Workers AI model and binding configuration." }, { status: 502 });
-  }
+  console.error("Workers AI Error:", error);
+  return Response.json({
+    error: error?.message || String(error)
+  }, { status: 502 });
+}
 }
