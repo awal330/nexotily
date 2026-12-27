@@ -1,48 +1,74 @@
 
 export async function onRequest(context) {
   const response = await context.next();
-  const url = new URL(context.request.url);
 
-  // Only target individual tool pages and Career Portal.
-  const isToolPage = url.pathname.startsWith("/tools/");
-  const isCareerPortal = url.pathname === "/global-job-search.html";
-
-  if (!isToolPage && !isCareerPortal) {
-    return response;
-  }
-
-  // Only process successful HTML responses.
   const contentType = response.headers.get("content-type") || "";
 
-  if (
-    !response.ok ||
-    !contentType.includes("text/html")
-  ) {
+  // Process only successful HTML responses.
+  if (!response.ok || !contentType.includes("text/html")) {
     return response;
   }
+
+  const url = new URL(context.request.url);
+  const pathname = url.pathname;
+
+  const isToolPage = pathname.startsWith("/tools/");
+  const isCareerPortal =
+    pathname === "/global-job-search.html" ||
+    pathname === "/global-job-search";
 
   let html = await response.text();
+  let changed = false;
 
-  // Avoid loading the Share Script more than once.
-  const alreadyIncluded =
-    /<script\b[^>]*src=["']\/js\/tool-share\.js["']/i.test(html);
+  // Add Global Navigation to every HTML page.
+  const globalNavAlreadyIncluded =
+    /<script\b[^>]*src=["']\/js\/global-nav\.js["']/i.test(html);
 
-  if (alreadyIncluded) {
-    return response;
+  if (!globalNavAlreadyIncluded) {
+    const globalNavScript =
+      '<script src="/js/global-nav.js" defer></script>';
+
+    if (/<\/body>/i.test(html)) {
+      html = html.replace(
+        /<\/body>/i,
+        `${globalNavScript}\n</body>`
+      );
+    } else {
+      html += globalNavScript;
+    }
+
+    changed = true;
   }
 
-  const shareScript =
-    '<script src="/js/tool-share.js" defer></script>';
+  // Preserve the existing Share System on tool pages and Career Portal.
+  if (isToolPage || isCareerPortal) {
+    const shareAlreadyIncluded =
+      /<script\b[^>]*src=["']\/js\/tool-share\.js["']/i.test(html);
 
-  if (/<\/body>/i.test(html)) {
-    html = html.replace(/<\/body>/i, `${shareScript}\n</body>`);
-  } else {
-    html += shareScript;
+    if (!shareAlreadyIncluded) {
+      const shareScript =
+        '<script src="/js/tool-share.js" defer></script>';
+
+      if (/<\/body>/i.test(html)) {
+        html = html.replace(
+          /<\/body>/i,
+          `${shareScript}\n</body>`
+        );
+      } else {
+        html += shareScript;
+      }
+
+      changed = true;
+    }
+  }
+
+  // Return the original response if nothing changed.
+  if (!changed) {
+    return response;
   }
 
   const headers = new Headers(response.headers);
 
-  // The HTML body has changed, so remove stale encoding/length headers.
   headers.delete("content-length");
   headers.delete("content-encoding");
 
