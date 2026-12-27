@@ -94,9 +94,9 @@
     const backLink = main.querySelector('a.secondary-btn');
 
     if (backLink) {
-      backLink.parentNode.insertBefore(shareSection, backLink.parentNode);
-    } else {
-      main.appendChild(shareSection);
-    }
+  main.insertBefore(shareSection, backLink.parentNode);
+} else {
+  main.appendChild(shareSection);
+}
   }
 })();
