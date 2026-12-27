@@ -92,3 +92,91 @@
     margin-right: 8px;
   }
 }
+
+/* =====================================
+   NEXOTILY — GLOBAL TOOL SHARE SECTION
+===================================== */
+
+.tool-page-share {
+  margin: 32px 0 24px;
+  padding: 22px;
+  background: #f8faff;
+  border: 1px solid #e2eaff;
+  border-radius: 14px;
+}
+
+.tool-page-share h3 {
+  margin: 0 0 8px;
+  color: #172b4d;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.tool-page-share > p {
+  margin: 0 0 16px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tool-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-page-share .tool-share-btn,
+.tool-page-share .tool-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px solid #155eef;
+  border-radius: 9px;
+  background: #155eef;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tool-page-share .tool-copy-btn {
+  background: #ffffff;
+  color: #155eef;
+}
+
+.tool-page-share .tool-share-btn:hover,
+.tool-page-share .tool-copy-btn:hover {
+  background: #1048c7;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.tool-share-status {
+  min-height: 18px;
+  margin: 12px 0 0 !important;
+  color: #15803d !important;
+  font-size: 13px !important;
+}
+
+@media (max-width: 600px) {
+  .tool-page-share {
+    padding: 17px;
+    margin: 24px 0;
+  }
+
+  .tool-share-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tool-page-share .tool-share-btn,
+  .tool-page-share .tool-copy-btn {
+    width: 100%;
+  }
+}
