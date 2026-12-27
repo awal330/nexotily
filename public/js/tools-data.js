@@ -60,7 +60,8 @@ window.NEXOTILY_TOOL_GROUPS = [
       {"name":"Video File Size Calculator","icon":"🧮","desc":"Estimate video storage size.","slug":"video-size-calculator"},
       {"name":"Video Metadata Viewer","icon":"🎬","desc":"Inspect browser-readable media metadata.","slug":"video-metadata-viewer"},
       {"name":"Video Link Organizer","icon":"🔖","desc":"Organize video links locally.","slug":"video-link-organizer"},
-      {"name":"Universal Video Downloader","icon":"📥","desc":"Check and download supported video files from authorized direct URLs.","slug":"universal-video-downloader"}
+      {"name":"Universal Video Downloader","icon":"📥","desc":"Check and download supported video files from authorized direct URLs.","slug":"universal-video-downloader"},
+      {"name":"Video Trimmer","icon":"✂️","desc":"Trim video clips and download the selected portion.","slug":"video-trimmer"}
     ]
   },
   {
