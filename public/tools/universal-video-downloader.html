@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check and download directly accessible video files from authorized sources with Nexotily Universal Video Downloader.">
+  <meta name="theme-color" content="#155eef">
+  <title>Universal Video Downloader - Nexotily</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <style>
+    .uvd-container {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 25px;
+      background: #fff;
+      border: 1px solid #e5eaf3;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(20,40,80,.07);
+    }
+
+    .uvd-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .uvd-icon {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 15px;
+      border-radius: 18px;
+      background: #eef4ff;
+      font-size: 34px;
+    }
+
+    .uvd-heading h1 {
+      color: #172b4d;
+      font-size: 30px;
+      margin: 0 0 10px;
+    }
+
+    .uvd-heading p {
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .uvd-label {
+      display: block;
+      margin-bottom: 9px;
+      font-weight: 600;
+      color: #172b4d;
+    }
+
+    .uvd-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .uvd-input-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .uvd-button {
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 20px;
+      background: #155eef;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .uvd-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .uvd-consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 20px 0;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .uvd-consent input {
+      margin-top: 4px;
+    }
+
+    .uvd-status {
+      margin-top: 17px;
+      padding: 14px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .uvd-status.success {
+      display: block;
+      background: #ecfdf5;
+      color: #166534;
+    }
+
+    .uvd-status.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .uvd-status.info {
+      display: block;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    .uvd-result {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      background: #f8faff;
+    }
+
+    .uvd-result h3 {
+      margin-top: 0;
+      color: #172b4d;
+    }
+
+    .uvd-result p {
+      color: #64748b;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .uvd-result video {
+      width: 100%;
+      max-height: 400px;
+      background: #000;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .uvd-platforms {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .uvd-platform {
+      text-align: center;
+      padding: 16px 8px;
+      border: 1px solid #e5eaf3;
+      border-radius: 12px;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .uvd-platform span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 7px;
+    }
+
+    .uvd-info {
+      margin-top: 25px;
+      padding: 19px;
+      border-radius: 12px;
+      background: #f8faff;
+      border: 1px solid #e2eaff;
+    }
+
+    .uvd-info h3 {
+      color: #172b4d;
+      margin-top: 0;
+    }
+
+    .uvd-info p,
+    .uvd-info li {
+      color: #64748b;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    @media(max-width:600px) {
+      .uvd-container {
+        margin: 18px 10px;
+        padding: 18px;
+      }
+
+      .uvd-heading h1 {
+        font-size: 24px;
+      }
+
+      .uvd-input-row {
+        flex-direction: column;
+      }
+
+      .uvd-input-row button {
+        width: 100%;
+      }
+
+      .uvd-platforms {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="logo">Nexotily</a>
+  </div>
+</header>
+
+<div class="ad-slot"></div>
+
+<main class="page-main">
+  <section class="uvd-container">
+
+    <div class="uvd-heading">
+      <div class="uvd-icon">📥</div>
+      <div class="eyebrow">NEXOTILY VIDEO TOOL</div>
+      <h1>Universal Video Downloader</h1>
+      <p>
+        Check directly accessible video links and download
+        supported video files from authorized sources.
+      </p>
+    </div>
+
+    <label class="uvd-label" for="videoUrl">
+      Paste Direct Video URL
+    </label>
+
+    <div class="uvd-input-row">
+      <input
+        type="url"
+        id="videoUrl"
+        placeholder="https://example.com/video.mp4"
+        autocomplete="url"
+      >
+      <button class="uvd-button" id="checkButton" type="button">
+        Check Video
+      </button>
+    </div>
+
+    <label class="uvd-consent">
+      <input type="checkbox" id="permissionCheck">
+      <span>
+        I confirm that I own this video or have permission
+        to download it, and that the source permits this method.
+      </span>
+    </label>
+
+    <div id="status" class="uvd-status" role="status" aria-live="polite"></div>
+
+    <div id="result" class="uvd-result">
+      <h3>Video Information</h3>
+      <p id="videoType"></p>
+      <p id="videoSize"></p>
+      <video id="videoPreview" controls playsinline></video>
+
+      <button id="downloadButton" class="uvd-button" type="button">
+        Download Video
+      </button>
+    </div>
+
+    <div class="uvd-platforms">
+      <div class="uvd-platform"><span>▶️</span>YouTube</div>
+      <div class="uvd-platform"><span>📘</span>Facebook</div>
+      <div class="uvd-platform"><span>📸</span>Instagram</div>
+      <div class="uvd-platform"><span>🌐</span>Other Sites</div>
+    </div>
+
+    <div class="uvd-info">
+      <h3>How It Works</h3>
+      <ul>
+        <li>Paste a direct video file URL.</li>
+        <li>Confirm that you are authorized to download it.</li>
+        <li>The tool checks whether the browser can access the video file.</li>
+        <li>If supported, preview and download the video.</li>
+      </ul>
+
+      <p>
+        Social media page URLs are not direct video file URLs.
+        This tool does not extract media from restricted pages,
+        bypass platform controls, or verify ownership automatically.
+        Use official download options where required.
+      </p>
+    </div>
+
+    <p style="margin-top:22px">
+      <a class="secondary-btn" href="/">← Back to all tools</a>
+    </p>
+
+  </section>
+</main>
+
+<div class="ad-slot"></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> Nexotily. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const input = document.getElementById("videoUrl");
+  const checkButton = document.getElementById("checkButton");
+  const permission = document.getElementById("permissionCheck");
+  const status = document.getElementById("status");
+  const result = document.getElementById("result");
+  const preview = document.getElementById("videoPreview");
+  const typeText = document.getElementById("videoType");
+  const sizeText = document.getElementById("videoSize");
+  const downloadButton = document.getElementById("downloadButton");
+
+  let checkedUrl = "";
+  let videoBlob = null;
+  let objectUrl = "";
+
+  function showStatus(message, type) {
+    status.textContent = message;
+    status.className = "uvd-status " + type;
+  }
+
+  function resetResult() {
+    result.style.display = "none";
+    videoBlob = null;
+    checkedUrl = "";
+
+    preview.pause();
+    preview.removeAttribute("src");
+    preview.load();
+
+    if (objectUrl) {
+      URL.revokeObjectURL(objectUrl);
+      objectUrl = "";
+    }
+  }
+
+  function validUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" || url.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
+
+  function formatSize(bytes) {
+    if (!Number.isFinite(bytes) || bytes < 0) return "Unknown";
+    if (bytes < 1024 * 1024) {
+      return (bytes / 1024).toFixed(1) + " KB";
+    }
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function safeFilename(url, type) {
+    let name = "nexotily-video";
+
+    try {
+      const pathname = new URL(url).pathname;
+      const last = pathname.split("/").filter(Boolean).pop();
+
+      if (last && /^[a-zA-Z0-9._-]+$/.test(last)) {
+        name = last;
+      }
+    } catch {}
+
+    if (!/\.(mp4|webm|ogg|mov|m4v)$/i.test(name)) {
+      const ext = type.includes("webm") ? "webm" :
+                  type.includes("ogg") ? "ogv" : "mp4";
+      name += "." + ext;
+    }
+
+    return name;
+  }
+
+  checkButton.addEventListener("click", async () => {
+    resetResult();
+
+    const url = input.value.trim();
+
+    if (!url || !validUrl(url)) {
+      showStatus("Please enter a valid HTTP or HTTPS video URL.", "error");
+      return;
+    }
+
+    if (!permission.checked) {
+      showStatus("Please confirm that you have permission to download this video.", "error");
+      return;
+    }
+
+    checkButton.disabled = true;
+    checkButton.textContent = "Checking...";
+
+    showStatus("Checking direct video file access...", "info");
+
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        headers: { "Range": "bytes=0-0" }
+      });
+
+      const type = (response.headers.get("content-type") || "").toLowerCase();
+
+      if (!response.ok && response.status !== 206) {
+        throw new Error("The source did not provide an accessible video response.");
+      }
+
+      if (!type.startsWith("video/")) {
+        throw new Error("This is not an accessible direct video file. Social media page URLs are not supported.");
+      }
+
+      const blob = await response.blob();
+
+      if (!blob.type.toLowerCase().startsWith("video/")) {
+        throw new Error("The returned file is not recognized as a video.");
+      }
+
+      videoBlob = blob;
+      checkedUrl = url;
+      objectUrl = URL.createObjectURL(blob);
+
+      preview.src = objectUrl;
+      typeText.textContent = "Format: " + (blob.type || type);
+      sizeText.textContent = "File size: " + formatSize(blob.size);
+
+      result.style.display = "block";
+      showStatus("Video file is accessible and ready for download.", "success");
+
+    } catch (error) {
+      showStatus(
+        error.message.includes("Failed to fetch")
+          ? "The source blocked browser access (CORS), or the link is not a direct video file. Use the source's official download option."
+          : error.message,
+        "error"
+      );
+    } finally {
+      checkButton.disabled = false;
+      checkButton.textContent = "Check Video";
+    }
+  });
+
+  downloadButton.addEventListener("click", () => {
+    if (!videoBlob || !checkedUrl || !permission.checked) {
+      showStatus("Check the video and confirm permission first.", "error");
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = safeFilename(checkedUrl, videoBlob.type);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    showStatus("Your browser has been asked to download the video.", "success");
+  });
+
+  input.addEventListener("input", resetResult);
+
+  permission.addEventListener("change", () => {
+    if (!permission.checked) resetResult();
+  });
+
+  window.addEventListener("beforeunload", () => {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
