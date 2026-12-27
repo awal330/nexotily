@@ -19,3 +19,76 @@
 @media(max-width:600px){.tool-panel{padding:16px}.tool-actions>*{flex:1 1 auto}.page-main h1{font-size:30px}}
 @media print{.site-header,footer,.ad-slot,.tool-actions,.secondary-btn{display:none!important}.page-main{margin:0;max-width:none}.resume-output{border:0}}
 .hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}.primary-btn:disabled{opacity:.65;cursor:wait}
+
+/* =====================================
+   NEXOTILY — TOOL SHARE BUTTON DESIGN
+===================================== */
+
+.tool-card-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+
+.tool-card-wrap .tool-card {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+.tool-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tool-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  gap: 6px;
+
+  margin: 8px 10px 10px 0;
+  padding: 7px 15px;
+
+  border: 1px solid #155eef;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #155eef;
+
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tool-share-btn:hover {
+  background: #155eef;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(21, 94, 239, 0.16);
+}
+
+.tool-share-btn:active {
+  transform: scale(0.96);
+}
+
+.tool-share-btn:focus-visible {
+  outline: 3px solid rgba(21, 94, 239, 0.25);
+  outline-offset: 3px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .tool-share-btn {
+    min-height: 36px;
+    padding: 7px 13px;
+    font-size: 12px;
+    margin-right: 8px;
+  }
+}
