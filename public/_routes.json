@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/tools/*",
+    "/global-job-search.html"
+  ],
+  "exclude": []
+}
