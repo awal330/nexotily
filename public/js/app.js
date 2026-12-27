@@ -1,140 +1,200 @@
 
 (() => {
- const groups = window.NEXOTILY_TOOL_GROUPS || [];
- const root = document.getElementById('toolGroups');
- if (!root) return;
+  'use strict';
 
- const render = (query = '') => {
-   root.innerHTML = '';
-   let count = 0;
+  const groups = window.NEXOTILY_TOOL_GROUPS || [];
+  const root = document.getElementById('toolGroups');
 
-   groups.forEach(group => {
-     const matches = group.tools.filter(t =>
-       (t.name + ' ' + t.desc).toLowerCase().includes(query.toLowerCase())
-     );
+  if (!root) return;
 
-     if (!matches.length) return;
+  // Get the correct URL for each tool.
+  const getToolUrl = (tool) => {
+    if (tool.slug === 'career-portal' || tool.slug === 'job-search') {
+      return '/global-job-search.html';
+    }
 
-     count += matches.length;
+    return '/tools/' + encodeURIComponent(tool.slug) + '.html';
+  };
 
-     const section = document.createElement('section');
-     section.className = 'tool-group';
+  // Copy text with a fallback for browsers without Clipboard API.
+  const copyToClipboard = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
 
-     const h = document.createElement('h3');
-     h.textContent = group.name;
-     section.append(h);
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
 
-     const grid = document.createElement('div');
-     grid.className = 'tool-grid';
+    document.body.appendChild(textarea);
+    textarea.select();
 
-     matches.forEach(t => {
-       const a = document.createElement('a');
-       a.className = 'tool-card';
+    const copied = document.execCommand('copy');
+    textarea.remove();
 
-       // Global Job Search opens the new standalone Career Portal.
-       a.href = t.slug === 'career-portal'
-  ? '/global-job-search.html'
-  : t.slug === 'job-search'
-    ? '/global-job-search.html'
-    : '/tools/' + encodeURIComponent(t.slug) + '.html';
+    if (!copied) {
+      throw new Error('Copy failed');
+    }
 
-       const icon = document.createElement('span');
-       icon.className = 'tool-icon';
-       icon.textContent = t.icon;
+    return true;
+  };
 
-       const copy = document.createElement('span');
-       const b = document.createElement('b');
-       b.textContent = t.name;
+  // Share a tool.
+  const shareTool = async (tool, url, button) => {
+    const shareData = {
+      title: tool.name + ' — Nexotily',
+      text: tool.desc,
+      url: url
+    };
 
-       const small = document.createElement('small');
-       small.textContent = t.desc;
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
 
-       copy.append(b, small);
-       a.append(icon, copy);
-       grid.append(a);
-     });
+      await copyToClipboard(url);
+      button.textContent = '✓ Copied';
 
-     section.append(grid);
-     root.append(section);
-   });
+    } catch (error) {
+      if (error.name === 'AbortError') return;
 
-   const countElement = document.getElementById('toolCount');
-   if (countElement) {
-     countElement.textContent = count + ' tools';
-   }
- };
+      try {
+        await copyToClipboard(url);
+        button.textContent = '✓ Copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+    }
 
- render();
+    setTimeout(() => {
+      button.textContent = '↗ Share';
+    }, 2000);
+  };
 
- document.getElementById('toolSearch')?.addEventListener('input', e => {
-   render(e.target.value);
- });
+  // Render all tool categories.
+  const render = (query = '') => {
+    root.innerHTML = '';
 
- document.getElementById('menuToggle')?.addEventListener('click', () => {
-   document.getElementById('mainNav')?.classList.toggle('open');
- });
+    let count = 0;
+    const searchQuery = query.trim().toLowerCase();
 
- const year = document.getElementById('year');
- if (year) {
-   year.textContent = new Date().getFullYear();
- }
+    groups.forEach(group => {
+      const tools = Array.isArray(group.tools) ? group.tools : [];
 
- const jobBtn = document.getElementById('jobSearchBtn');
+      const matches = tools.filter(tool =>
+        (tool.name + ' ' + tool.desc)
+          .toLowerCase()
+          .includes(searchQuery)
+      );
 
- jobBtn?.addEventListener('click', async () => {
-   const q = document.getElementById('jobQuery').value.trim();
-   const loc = document.getElementById('jobLocation').value.trim();
+      if (!matches.length) return;
 
-   const status = document.getElementById('jobStatus');
-   const results = document.getElementById('jobResults');
+      count += matches.length;
 
-   status.textContent = 'Searching job sources…';
-   results.innerHTML = '';
+      const section = document.createElement('section');
+      section.className = 'tool-group';
 
-   try {
-     const params = new URLSearchParams({ q, location: loc });
-     const response = await fetch('/api/jobs?' + params);
-     const data = await response.json();
+      const heading = document.createElement('h3');
+      heading.textContent = group.name;
 
-     if (!response.ok) {
-       throw new Error(data.error || 'Job search failed');
-     }
+      const grid = document.createElement('div');
+      grid.className = 'tool-grid';
 
-     status.textContent =
-       `${data.jobs.length} listings found. Listings are provided by external sources.`;
+      matches.forEach(tool => {
+        // Card wrapper.
+        const wrapper = document.createElement('div');
+        wrapper.className = 'tool-card-wrap';
 
-     if (!data.jobs.length) {
-       const empty = document.createElement('div');
-       empty.className = 'empty';
-       empty.textContent = 'No matching listings found. Try another keyword or location.';
-       results.append(empty);
-       return;
-     }
+        // Tool link.
+        const link = document.createElement('a');
+        link.className = 'tool-card';
+        link.href = getToolUrl(tool);
 
-     data.jobs.forEach(job => {
-       const card = document.createElement('article');
-       card.className = 'job-card';
+        const icon = document.createElement('span');
+        icon.className = 'tool-icon';
+        icon.textContent = tool.icon || '🔧';
 
-       const h = document.createElement('h3');
-       h.textContent = job.title || 'Untitled role';
+        const copy = document.createElement('span');
+        copy.className = 'tool-card-copy';
 
-       const p = document.createElement('p');
-       p.textContent = [job.company, job.location, job.source]
-         .filter(Boolean)
-         .join(' · ');
+        const title = document.createElement('b');
+        title.textContent = tool.name;
 
-       const a = document.createElement('a');
-       a.href = job.url;
-       a.target = '_blank';
-       a.rel = 'noopener noreferrer';
-       a.textContent = 'View listing →';
+        const description = document.createElement('small');
+        description.textContent = tool.desc;
 
-       card.append(h, p, a);
-       results.append(card);
-     });
+        copy.append(title, description);
+        link.append(icon, copy);
 
-   } catch (err) {
-     status.textContent = 'Could not load jobs right now: ' + err.message;
-   }
- });
+        // Share button.
+        const shareButton = document.createElement('button');
+        shareButton.type = 'button';
+        shareButton.className = 'tool-share-btn';
+        shareButton.textContent = '↗ Share';
+        shareButton.setAttribute(
+          'aria-label',
+          'Share ' + tool.name
+        );
+
+        shareButton.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const url = new URL(
+            getToolUrl(tool),
+            window.location.origin
+          ).href;
+
+          shareTool(tool, url, shareButton);
+        });
+
+        wrapper.append(link, shareButton);
+        grid.append(wrapper);
+      });
+
+      section.append(heading, grid);
+      root.append(section);
+    });
+
+    const countElement = document.getElementById('toolCount');
+
+    if (countElement) {
+      countElement.textContent = count + ' tools';
+    }
+
+    if (count === 0 && searchQuery) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'No tools found. Try another search.';
+      root.append(empty);
+    }
+  };
+
+  // Initial render.
+  render();
+
+  // Tool search.
+  document.getElementById('toolSearch')?.addEventListener(
+    'input',
+    event => render(event.target.value)
+  );
+
+  // Mobile navigation.
+  document.getElementById('menuToggle')?.addEventListener(
+    'click',
+    () => {
+      document.getElementById('mainNav')?.classList.toggle('open');
+    }
+  );
+
+  // Current year.
+  const year = document.getElementById('year');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
 })();
