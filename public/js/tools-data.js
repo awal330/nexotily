@@ -1,3 +1,4 @@
+
 window.NEXOTILY_TOOL_GROUPS = [
   {
     "name": "Text & Writing",
@@ -243,10 +244,15 @@ window.NEXOTILY_TOOL_GROUPS = [
         "icon": "🔖",
         "desc": "Organize video links locally.",
         "slug": "video-link-organizer"
+      },
+      {
+        "name": "YouTube Video Downloader",
+        "icon": "▶️",
+        "desc": "Preview YouTube videos and access official download options for your own content.",
+        "slug": "youtube-video-downloader"
       }
     ]
   },
-
   {
     "name": "PDF Utilities",
     "tools": [
@@ -270,4 +276,3 @@ window.NEXOTILY_TOOL_GROUPS = [
     ]
   }
 ];
-
