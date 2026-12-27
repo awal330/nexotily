@@ -1,3 +1,4 @@
+
 (()=>{
 const $=s=>document.querySelector(s), app=$('#toolApp'); if(!app)return;
 const slug=location.pathname.split('/').pop().replace('.html','');
@@ -24,7 +25,100 @@ case 'json-formatter':set(textField(),btn('pretty','Format JSON')+btn('minify','
 case 'markdown-to-html':set(textField(),btn('convert','Preview HTML')+btn('copy','Copy HTML'));let html='';run('convert',()=>{html=input('sourceText').split('\n').map(l=>l.startsWith('### ')?`<h3>${esc(l.slice(4))}</h3>`:l.startsWith('## ')?`<h2>${esc(l.slice(3))}</h2>`:l.startsWith('# ')?`<h1>${esc(l.slice(2))}</h1>`:`<p>${esc(l).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</p>`).join('');output.innerHTML=html;say('Basic Markdown preview generated.');});run('copy',()=>navigator.clipboard.writeText(html).then(()=>say('HTML copied.')).catch(()=>say('Clipboard permission unavailable.')));break;
 case 'ai-email-writer':case 'paragraph-rewriter':case 'text-summarizer':case 'caption-generator':case 'blog-title-generator':set(textField(),btn('generate','Generate'));run('generate',()=>ai(({ 'ai-email-writer':'email','paragraph-rewriter':'rewrite','text-summarizer':'summarize','caption-generator':'caption','blog-title-generator':'title'})[slug]));break;
 case 'unit-converter':set(`<label class="field-label">Value<input id="val" type="number" value="1"></label><label class="field-label">Convert<input id="unitFrom" value="km"></label><label class="field-label">To<input id="unitTo" value="mile"></label>`,btn('convert','Convert'));run('convert',()=>{const v=+input('val'),a=input('unitFrom').toLowerCase(),b=input('unitTo').toLowerCase(),u={m:1,km:1000,cm:.01,mm:.001,mile:1609.344,ft:.3048,inch:.0254,kg:1,g:.001,lb:.453592,l:1,ml:.001};const kind=x=>['kg','g','lb'].includes(x)?'mass':['l','ml'].includes(x)?'volume':'length';if(!(a in u&&b in u)||kind(a)!==kind(b))return say('Supported groups: length (m, km, cm, mm, mile, ft, inch), mass (kg, g, lb), volume (l, ml).');textOut(`${v} ${a} = ${v*u[a]/u[b]} ${b}`)});break;
-case 'color-picker':set(`<label class="field-label">Choose a color<input id="color" type="color" value="#155eef"></label>`,btn('show','Show color'));run('show',()=>{const c=input('color');output.innerHTML=`<div style="height:100px;border-radius:12px;background:${c}"></div><p>${c} · ${parseInt(c.slice(1,3),16)}, ${parseInt(c.slice(3,5),16)}, ${parseInt(c.slice(5,7),16)}</p>`});break;
+
+case 'color-picker': {
+  set(`
+    <label class="field-label" for="color">Choose a color</label>
+    <input
+      id="color"
+      type="color"
+      value="#155eef"
+      aria-label="Choose a color"
+      style="
+        display:block;
+        appearance:auto;
+        -webkit-appearance:auto;
+        width:100%;
+        min-height:65px;
+        padding:5px;
+        border:1px solid #cbd5e1;
+        border-radius:12px;
+        background:#ffffff;
+        cursor:pointer;
+      "
+    >
+    <p class="muted">Tap the color selector to choose any color.</p>
+  `);
+
+  const colorInput = $('#color');
+
+  const updateColor = () => {
+    const c = colorInput.value.toUpperCase();
+    const r = parseInt(c.slice(1,3),16);
+    const g = parseInt(c.slice(3,5),16);
+    const b = parseInt(c.slice(5,7),16);
+
+    output.innerHTML = `
+      <div style="
+        height:130px;
+        width:100%;
+        border-radius:12px;
+        background:${c};
+        border:1px solid #cbd5e1;
+        margin:12px 0;
+      "></div>
+
+      <div style="
+        padding:16px;
+        border-radius:12px;
+        background:#f1f5f9;
+        color:#1e293b;
+        margin-top:12px;
+      ">
+        <div style="margin-bottom:15px">
+          <strong>HEX Color Code</strong>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap">
+            <code style="font-size:18px;font-weight:700">${c}</code>
+            <button type="button" class="secondary-btn" id="copyHex">Copy HEX</button>
+          </div>
+        </div>
+
+        <div>
+          <strong>RGB Color Code</strong>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap">
+            <code style="font-size:16px;font-weight:700">rgb(${r}, ${g}, ${b})</code>
+            <button type="button" class="secondary-btn" id="copyRgb">Copy RGB</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    $('#copyHex').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(c);
+        say('HEX code copied successfully.');
+      } catch {
+        say('Clipboard access unavailable.');
+      }
+    });
+
+    $('#copyRgb').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(`rgb(${r}, ${g}, ${b})`);
+        say('RGB code copied successfully.');
+      } catch {
+        say('Clipboard access unavailable.');
+      }
+    });
+  };
+
+  colorInput.addEventListener('input', updateColor);
+  colorInput.addEventListener('change', updateColor);
+
+  updateColor();
+  break;
+}
+
 case 'video-format-info':textOut('MP4: widely supported; usually H.264/AAC.\nWebM: web-friendly; VP8/VP9/AV1 and Opus/Vorbis.\nMOV: QuickTime container; support varies.\nMKV: flexible container; device support varies.\nAVI: older container; codec compatibility varies.\nNote: container extension alone does not identify the video codec.');break;
 case 'video-size-calculator':set(`<label class="field-label">Bitrate (Mbps)<input id="rate" type="number" value="8" min="0.01" step="0.1"></label><label class="field-label">Duration (minutes)<input id="mins" type="number" value="10" min="0.01"></label>`,btn('calc','Calculate'));run('calc',()=>{const mb=+input('rate')*+input('mins')*60/8;textOut(`Estimated size: ${(mb/1000).toFixed(3)} GB (${mb.toFixed(1)} MB), excluding audio/container overhead.`)});break;
 case 'video-metadata-viewer':set(fileField('video/*'));run('inspect',()=>{});actions.innerHTML=btn('inspect','Inspect video');run('inspect',()=>{const f=$('#fileInput').files[0];if(!f)return say('Choose a video file.');const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>textOut(`Name: ${f.name}\nSize: ${(f.size/1048576).toFixed(2)} MB\nType: ${f.type||'Unknown'}\nDuration: ${v.duration.toFixed(2)} seconds\nDimensions: ${v.videoWidth} × ${v.videoHeight}`);v.onerror=()=>say('This browser could not read video metadata.');v.src=URL.createObjectURL(f)});break;
