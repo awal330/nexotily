@@ -14,7 +14,7 @@
   --portal-white: #ffffff;
   background: var(--portal-bg);
   color: var(--portal-ink);
-  font-family: inherit;
+  font-family: 'DM Sans', Arial, sans-serif;
 }
 
 .global-portal-page * {
