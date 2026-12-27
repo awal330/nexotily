@@ -88,15 +88,21 @@
   actions.append(shareButton, copyButton);
   shareSection.append(heading, description, actions, status);
 
-  const main = document.querySelector('.page-main');
+  const main =
+  document.querySelector('.page-main') ||
+  document.querySelector('.global-portal-page main') ||
+  document.querySelector('main');
 
-  if (main) {
-    const backLink = main.querySelector('a.secondary-btn');
+if (main) {
+  const backLink = main.querySelector('a.secondary-btn');
+  const promo = main.querySelector('.portal-resume-promo');
 
-    if (backLink) {
-  main.insertBefore(shareSection, backLink.parentNode);
-} else {
-  main.appendChild(shareSection);
-}
+  if (backLink) {
+    main.insertBefore(shareSection, backLink.parentNode);
+  } else if (promo) {
+    main.insertBefore(shareSection, promo);
+  } else {
+    main.appendChild(shareSection);
   }
+}
 })();
