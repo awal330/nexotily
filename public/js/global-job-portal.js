@@ -85,7 +85,7 @@
           }
         } else {
           const aliases = {
-            "united states": ["united states", "usa", "u s", "us"],
+            "united states": ["united states", "usa", "u s", "u s a", "us"],
             "united kingdom": ["united kingdom", "uk", "great britain", "england", "scotland", "wales"],
             "canada": ["canada"],
             "bangladesh": ["bangladesh"],
@@ -102,7 +102,7 @@
           const terms = aliases[selected] || [selected];
 
           if (!terms.some(term =>
-            location.includes(term) || countryName.includes(term)
+            ` ${location} `.includes(` ${term} `) || ` ${countryName} `.includes(` ${term} `)
           )) {
             return false;
           }

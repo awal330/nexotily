@@ -1,207 +1,172 @@
-
+/* Nexotily global header — the single source of truth for logo + menu.
+   Rendered inside Shadow DOM, so page CSS cannot change it and it cannot
+   change the page. Edit MENU_LINKS to change the menu on every page. */
 (() => {
   "use strict";
 
-  if (document.querySelector(".nexotily-global-nav")) return;
+  if (document.querySelector("nexotily-header")) return;
 
-  // Remove old navigation headers.
-  document.querySelectorAll(
-    "header.site-header, #mainNav, .menu-toggle, nav.top-nav"
-  ).forEach(element => element.remove());
+  const MENU_LINKS = [
+    { href: "/", label: "🏠 Home" },
+    { href: "/#tools", label: "🛠️ All Tools" },
+    { href: "/global-job-search.html", label: "💼 Career Portal" },
+    { href: "/tools/resume-maker.html", label: "📄 Resume Maker" },
+    { href: "/about-us.html", label: "ℹ️ About Us", divider: true },
+    { href: "/contact-us.html", label: "✉️ Contact Us" }
+  ];
 
-  const style = document.createElement("style");
+  // Safety net for pages that still carry an old hand-written header.
+  document
+    .querySelectorAll("header.site-header, header.legal-header, nav.top-nav")
+    .forEach(element => element.remove());
 
-  style.textContent = `
-    .nexotily-global-nav {
-      position: sticky;
-      top: 0;
-      z-index: 99999;
-      width: 100%;
-      background: #ffffff;
-      border-bottom: 1px solid #e5ebf5;
-      box-shadow: 0 3px 14px rgba(20, 50, 100, .06);
-      font-family: Arial, Helvetica, sans-serif;
-    }
+  // Zero-specificity defaults: they only override browser defaults, never page CSS.
+  const pageStyle = document.createElement("style");
+  pageStyle.textContent =
+    ":where(body){margin:0}:where(html){scroll-padding-top:84px}";
+  document.head.prepend(pageStyle);
 
-    .nexotily-global-nav,
-    .nexotily-global-nav * {
-      box-sizing: border-box;
-    }
+  // Cloudflare Pages serves /page.html as /page, so compare without ".html".
+  const clean = path => path.replace(/\.html$/, "").replace(/\/index$/, "/");
+  const currentPath = clean(location.pathname);
 
-    .nexotily-global-nav .nx-inner {
-      max-width: 1200px;
-      min-height: 76px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
+  const links = MENU_LINKS.map(({ href, label, divider }) => {
+    const current =
+      !href.includes("#") && clean(href) === currentPath
+        ? ' aria-current="page"'
+        : "";
+    return (divider ? '<li class="divider" role="separator"></li>' : "") +
+      `<li><a href="${href}"${current}>${label}</a></li>`;
+  }).join("");
 
-    .nexotily-global-nav .nx-brand {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
+  const host = document.createElement("nexotily-header");
+  host.className = "nexotily-global-nav";
 
-    .nexotily-global-nav .nx-logo {
-      display: block;
-      width: 175px;
-      max-width: 48vw;
-      height: 54px;
-      object-fit: contain;
-    }
-
-    .nexotily-global-nav .nx-menu-wrap {
-      position: relative;
-    }
-
-    .nexotily-global-nav .nx-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 17px;
-      background: #155eef;
-      color: #ffffff;
-      border: 0;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nexotily-global-nav .nx-menu-btn:hover {
-      background: #104dcc;
-    }
-
-    .nexotily-global-nav .nx-dropdown {
-      display: none;
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      width: 245px;
-      padding: 8px;
-      background: #ffffff;
-      border: 1px solid #e4eaf5;
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(20, 50, 100, .16);
-    }
-
-    .nexotily-global-nav .nx-dropdown.nx-open {
-      display: block;
-    }
-
-    .nexotily-global-nav .nx-dropdown a {
-      display: block;
-      padding: 12px;
-      color: #263b5c;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 8px;
-    }
-
-    .nexotily-global-nav .nx-dropdown a:hover {
-      background: #edf3ff;
-      color: #155eef;
-    }
-
-    .nexotily-global-nav .nx-divider {
-      height: 1px;
-      margin: 6px 7px;
-      background: #e8edf5;
-    }
-
-    @media (max-width: 600px) {
-      .nexotily-global-nav .nx-inner {
-        min-height: 65px;
-        padding: 8px 14px;
+  host.attachShadow({ mode: "open" }).innerHTML = `
+    <style>
+      :host {
+        all: initial !important;
+        display: block !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 2147483000 !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
       }
-
-      .nexotily-global-nav .nx-logo {
-        width: 145px;
-        height: 45px;
+      *, *::before, *::after { box-sizing: border-box; }
+      nav {
+        background: #fff;
+        border-bottom: 1px solid #e5ebf5;
+        box-shadow: 0 3px 14px rgba(20, 50, 100, .06);
+        font: 14px/1.4 Arial, Helvetica, sans-serif;
+        text-align: left;
       }
-
-      .nexotily-global-nav .nx-dropdown {
-        width: min(245px, calc(100vw - 28px));
+      .inner {
+        max-width: 1200px;
+        height: 76px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
       }
-    }
-  `;
-
-  document.head.appendChild(style);
-
-  const nav = document.createElement("nav");
-  nav.className = "nexotily-global-nav";
-  nav.setAttribute("aria-label", "Nexotily main navigation");
-
-  nav.innerHTML = `
-    <div class="nx-inner">
-
-      <a class="nx-brand" href="/" aria-label="Nexotily Home">
-        <img
-          class="nx-logo"
-          src="/images/nexotily-logo.png"
-          alt="Nexotily Logo"
-        >
-      </a>
-
-      <div class="nx-menu-wrap">
-        <button
-          class="nx-menu-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="nxGlobalDropdown"
-        >
-          ☰ Menu
-        </button>
-
-        <div class="nx-dropdown" id="nxGlobalDropdown">
-          <a href="/">🏠 Home</a>
-          <a href="/#tools">🛠️ All Tools</a>
-          <a href="/global-job-search.html">💼 Career Portal</a>
-          <a href="/tools/resume-maker.html">📄 Resume Maker</a>
-
-          <div class="nx-divider"></div>
-
-          <a href="/about-us.html">ℹ️ About Us</a>
-          <a href="/contact-us.html">✉️ Contact Us</a>
+      .brand { display: flex; align-items: center; border-radius: 8px; }
+      .brand img { display: block; width: 175px; height: 54px; object-fit: contain; object-position: left center; }
+      .wrap { position: relative; }
+      button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 9px;
+        background: #155eef;
+        color: #fff;
+        font: 700 14px/1 Arial, Helvetica, sans-serif;
+        cursor: pointer;
+      }
+      button:hover { background: #104dcc; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #8db0ff; outline-offset: 2px; }
+      ul {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: 245px;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+        margin: 0;
+        padding: 8px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid #e4eaf5;
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(20, 50, 100, .16);
+      }
+      ul[hidden] { display: none; }
+      ul a {
+        display: block;
+        padding: 12px;
+        border-radius: 8px;
+        color: #263b5c;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      ul a:hover, ul a[aria-current="page"] { background: #edf3ff; color: #155eef; }
+      .divider { height: 1px; margin: 6px 7px; background: #e8edf5; }
+      @media (max-width: 600px) {
+        .inner { height: 66px; padding: 0 14px; }
+        .brand img { width: 145px; height: 46px; }
+      }
+      @media print { nav { display: none; } }
+    </style>
+    <nav aria-label="Nexotily main navigation">
+      <div class="inner">
+        <a class="brand" href="/" aria-label="Nexotily Home">
+          <img src="/images/nexotily-logo.png" alt="Nexotily" width="175" height="54">
+        </a>
+        <div class="wrap">
+          <button type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Menu</button>
+          <ul id="menu" hidden>${links}</ul>
         </div>
       </div>
+    </nav>`;
 
-    </div>
-  `;
+  document.body.prepend(host);
 
-  document.body.insertBefore(nav, document.body.firstChild);
+  const root = host.shadowRoot;
+  const button = root.querySelector("button");
+  const menu = root.getElementById("menu");
 
-  const button = nav.querySelector(".nx-menu-btn");
-  const dropdown = nav.querySelector(".nx-dropdown");
+  const setOpen = open => {
+    menu.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+  };
 
-  function closeMenu() {
-    dropdown.classList.remove("nx-open");
-    button.setAttribute("aria-expanded", "false");
-  }
+  button.addEventListener("click", () => setOpen(menu.hidden));
 
-  button.addEventListener("click", () => {
-    const isOpen = dropdown.classList.toggle("nx-open");
-    button.setAttribute("aria-expanded", String(isOpen));
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) setOpen(false);
   });
 
-  dropdown.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-
+  // Capture phase: still closes if a page script stops propagation.
   document.addEventListener("click", event => {
-    if (!nav.contains(event.target)) {
-      closeMenu();
+    if (!event.composedPath().includes(root.querySelector(".wrap"))) setOpen(false);
+  }, true);
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !menu.hidden) {
+      setOpen(false);
+      button.focus();
     }
   });
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeMenu();
-      button.focus();
+  // Close when keyboard focus leaves the menu.
+  root.querySelector(".wrap").addEventListener("focusout", event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+      setOpen(false);
     }
   });
 })();

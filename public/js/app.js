@@ -182,6 +182,14 @@
     event => render(event.target.value)
   );
 
+  // Ctrl/Cmd + K focuses the search box.
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      document.getElementById('toolSearch')?.focus();
+    }
+  });
+
   // Mobile navigation.
   document.getElementById('menuToggle')?.addEventListener(
     'click',

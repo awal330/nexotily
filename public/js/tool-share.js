@@ -98,7 +98,10 @@ if (main) {
   const promo = main.querySelector('.portal-resume-promo');
 
   if (backLink) {
-    main.insertBefore(shareSection, backLink.parentNode);
+    let anchor = backLink;
+    // Place it before the back link's own block (or the link itself).
+    if (anchor.parentNode !== main && anchor.parentNode.tagName === 'P') anchor = anchor.parentNode;
+    anchor.parentNode.insertBefore(shareSection, anchor);
   } else if (promo) {
     main.insertBefore(shareSection, promo);
   } else {
