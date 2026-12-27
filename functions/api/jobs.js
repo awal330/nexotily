@@ -213,9 +213,14 @@ function matchesCountry(job, selectedCountry) {
       aliases.some(alias => searchable.includes(alias));
   }
 
-  return aliases.some(alias =>
-    searchable.includes(normalizeText(alias))
-  );
+  // Whole words only. "us" is also an ordinary word, so never look for it in descriptions.
+  const place = ` ${normalizeText(`${job.location} ${job.country}`)} `;
+
+  return aliases.some(alias => {
+    const term = ` ${normalizeText(alias)} `;
+    return place.includes(term) ||
+      (alias !== "us" && ` ${searchable} `.includes(term));
+  });
 }
 
 function matchesType(job, selectedType) {
