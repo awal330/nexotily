@@ -15,7 +15,45 @@ body{
  margin:0;background:#f5f8ff;color:#172b4d;
  font-family:Arial,Helvetica,sans-serif
 }
-.container{max-width:850px;margin:35px auto;padding:18px}
+.container{max-width:850px;margin:20px auto;padding:18px}
+
+/* Navigation */
+.top-nav{
+ display:flex;align-items:center;justify-content:space-between;
+ background:#fff;border:1px solid #e4eaf5;
+ border-radius:13px;padding:13px 16px;
+ margin-bottom:25px;box-shadow:0 4px 15px rgba(20,50,100,.04);
+ position:relative;z-index:10
+}
+.brand{
+ color:#155eef;font-size:20px;font-weight:800;
+ text-decoration:none;letter-spacing:-.5px
+}
+.menu-wrap{position:relative}
+.menu-btn{
+ background:#155eef;color:#fff;border:0;
+ padding:10px 15px;border-radius:9px;
+ font-size:14px;font-weight:700;cursor:pointer
+}
+.menu-btn:hover{background:#104dcc}
+.dropdown{
+ display:none;position:absolute;right:0;top:calc(100% + 10px);
+ width:220px;background:#fff;border:1px solid #e4eaf5;
+ border-radius:12px;padding:7px;
+ box-shadow:0 10px 30px rgba(20,50,100,.14)
+}
+.dropdown.open{display:block}
+.dropdown a{
+ display:flex;align-items:center;gap:10px;
+ padding:12px;border-radius:8px;
+ color:#263b5c;text-decoration:none;
+ font-size:14px;font-weight:600
+}
+.dropdown a:hover{background:#edf3ff;color:#155eef}
+.dropdown .menu-divider{
+ height:1px;background:#e8edf5;margin:4px 6px
+}
+
 .header{text-align:center;margin-bottom:25px}
 .header h1{font-size:30px;color:#155eef;margin-bottom:10px}
 .header p{color:#64748b;line-height:1.6}
@@ -80,18 +118,46 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .share-area h3{margin-top:0}
 footer{text-align:center;color:#64748b;font-size:13px;padding:15px}
 footer a{color:#155eef;text-decoration:none}
+
 @media(max-width:550px){
- .container{padding:12px;margin:18px auto}
+ .container{padding:12px;margin:12px auto}
  .panel{padding:17px}
  .header h1{font-size:25px}
  .grid{grid-template-columns:1fr;gap:14px}
  .actions button{flex:1}
+ .top-nav{padding:12px}
+ .brand{font-size:18px}
+ .dropdown{width:210px}
 }
 </style>
 </head>
 
 <body>
 <main class="container">
+
+<!-- Dropdown Navigation -->
+<nav class="top-nav" aria-label="Main navigation">
+ <a class="brand" href="/">NEXOTILY</a>
+
+ <div class="menu-wrap" id="menuWrap">
+  <button
+   class="menu-btn"
+   id="menuBtn"
+   type="button"
+   aria-expanded="false"
+   aria-controls="dropdownMenu">
+   ☰ Menu
+  </button>
+
+  <div class="dropdown" id="dropdownMenu">
+   <a href="/">🏠 Home</a>
+   <a href="/#toolGroups">🛠️ All Tools</a>
+   <a href="/global-job-search.html">💼 Career Portal</a>
+   <div class="menu-divider"></div>
+   <a href="/tools/video-trimmer.html">✂️ Video Trimmer</a>
+  </div>
+ </div>
+</nav>
 
 <header class="header">
  <h1>🗜️ Video Compressor</h1>
@@ -190,6 +256,39 @@ footer a{color:#155eef;text-decoration:none}
 (() => {
 "use strict";
 
+/* Dropdown Menu */
+const menuBtn=document.getElementById("menuBtn");
+const dropdown=document.getElementById("dropdownMenu");
+const menuWrap=document.getElementById("menuWrap");
+
+menuBtn.addEventListener("click",()=>{
+ const isOpen=dropdown.classList.toggle("open");
+ menuBtn.setAttribute("aria-expanded",String(isOpen));
+});
+
+document.addEventListener("click",event=>{
+ if(!menuWrap.contains(event.target)){
+  dropdown.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded","false");
+ }
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  dropdown.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded","false");
+  menuBtn.focus();
+ }
+});
+
+dropdown.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  dropdown.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded","false");
+ });
+});
+
+/* Video Compressor */
 const fileInput = document.getElementById("videoFile");
 const video = document.getElementById("sourceVideo");
 const editor = document.getElementById("editor");
