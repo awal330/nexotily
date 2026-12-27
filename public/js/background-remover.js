@@ -156,8 +156,13 @@
     if (!selectedFile || busy) return;
 
     busy = true;
-    processBtn.disabled = true;
-    clearResult();
+processBtn.disabled = true;
+
+if (outputURL) URL.revokeObjectURL(outputURL);
+outputURL = null;
+outputBlob = null;
+resultBox.hidden = true;
+bar.style.width = "0%";
 
     try {
       setStatus("Loading AI engine...");
