@@ -140,12 +140,9 @@
     <div class="nx-inner">
 
       <a class="nx-brand" href="/" aria-label="Nexotily Home">
-        <img
-          class="nx-logo"
-          src="/images/nexotily-logo.png"
-          alt="Nexotily"
-        >
-      </a>
+  <img src="/images/nexotily-logo.png" alt="Nexotily Logo"
+       style="width:175px;height:54px;object-fit:contain;">
+</a>
 
       <div class="nx-menu-wrap">
         <button
