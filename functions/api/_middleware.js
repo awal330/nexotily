@@ -9,68 +9,54 @@ export async function onRequest(context) {
     return response;
   }
 
-  const url = new URL(context.request.url);
-  const pathname = url.pathname;
+  const pathname = new URL(context.request.url).pathname;
 
   const isToolPage = pathname.startsWith("/tools/");
+
   const isCareerPortal =
     pathname === "/global-job-search.html" ||
     pathname === "/global-job-search";
 
   let html = await response.text();
-  let changed = false;
 
-  // Add Global Navigation to every HTML page.
-  const globalNavAlreadyIncluded =
-    /<script\b[^>]*src=["']\/js\/global-nav\.js["']/i.test(html);
+  // Inject Global Navigation into every HTML page.
+  const hasGlobalNav = /<script\b[^>]*src=["']\/js\/global-nav\.js["']/i.test(html);
 
-  if (!globalNavAlreadyIncluded) {
-    const globalNavScript =
+  if (!hasGlobalNav) {
+    const navScript =
       '<script src="/js/global-nav.js" defer></script>';
 
     if (/<\/body>/i.test(html)) {
-      html = html.replace(
-        /<\/body>/i,
-        `${globalNavScript}\n</body>`
-      );
+      html = html.replace(/<\/body>/i, `${navScript}\n</body>`);
     } else {
-      html += globalNavScript;
+      html += navScript;
     }
-
-    changed = true;
   }
 
-  // Preserve the existing Share System on tool pages and Career Portal.
+  // Preserve the existing Share System.
   if (isToolPage || isCareerPortal) {
-    const shareAlreadyIncluded =
+    const hasShareScript =
       /<script\b[^>]*src=["']\/js\/tool-share\.js["']/i.test(html);
 
-    if (!shareAlreadyIncluded) {
+    if (!hasShareScript) {
       const shareScript =
         '<script src="/js/tool-share.js" defer></script>';
 
       if (/<\/body>/i.test(html)) {
-        html = html.replace(
-          /<\/body>/i,
-          `${shareScript}\n</body>`
-        );
+        html = html.replace(/<\/body>/i, `${shareScript}\n</body>`);
       } else {
         html += shareScript;
       }
-
-      changed = true;
     }
   }
 
-  // Return the original response if nothing changed.
-  if (!changed) {
-    return response;
-  }
-
+  // Rebuild the response because response.text() consumes its body.
   const headers = new Headers(response.headers);
 
   headers.delete("content-length");
   headers.delete("content-encoding");
+  headers.delete("etag");
+  headers.delete("content-md5");
 
   return new Response(html, {
     status: response.status,
