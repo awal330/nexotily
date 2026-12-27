@@ -5,9 +5,9 @@
   if (document.querySelector(".nexotily-global-nav")) return;
 
   // Remove old navigation headers.
-  document.querySelectorAll(
-    "header.site-header, nav.top-nav"
-  ).forEach(element => element.remove());
+ document.querySelectorAll(
+  "header.site-header, #mainNav, .menu-toggle, nav.top-nav"
+).forEach(element => element.remove());
 
   const style = document.createElement("style");
 
