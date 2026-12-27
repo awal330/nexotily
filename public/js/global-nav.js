@@ -5,9 +5,9 @@
   if (document.querySelector(".nexotily-global-nav")) return;
 
   // Remove old navigation headers.
- document.querySelectorAll(
-  "header.site-header, #mainNav, .menu-toggle, nav.top-nav"
-).forEach(element => element.remove());
+  document.querySelectorAll(
+    "header.site-header, #mainNav, .menu-toggle, nav.top-nav"
+  ).forEach(element => element.remove());
 
   const style = document.createElement("style");
 
@@ -140,12 +140,12 @@
     <div class="nx-inner">
 
       <a class="nx-brand" href="/" aria-label="Nexotily Home">
-  <img
-    class="nx-logo"
-    src="/images/nexotily-logo.png"
-    alt="Nexotily Logo"
-  >
-</a>
+        <img
+          class="nx-logo"
+          src="/images/nexotily-logo.png"
+          alt="Nexotily Logo"
+        >
+      </a>
 
       <div class="nx-menu-wrap">
         <button
@@ -159,7 +159,7 @@
 
         <div class="nx-dropdown" id="nxGlobalDropdown">
           <a href="/">🏠 Home</a>
-          <a href="/#toolGroups">🛠️ All Tools</a>
+          <a href="/#tools">🛠️ All Tools</a>
           <a href="/global-job-search.html">💼 Career Portal</a>
           <a href="/tools/resume-maker.html">📄 Resume Maker</a>
 
