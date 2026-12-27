@@ -159,7 +159,7 @@
 
         <div class="nx-dropdown" id="nxGlobalDropdown">
           <a href="/">🏠 Home</a>
-          <a href="/#tools">🛠️ All Tools</a>
+          <a href="/#toolGroups">🛠️ All Tools</a>
           <a href="/global-job-search.html">💼 Career Portal</a>
           <a href="/tools/resume-maker.html">📄 Resume Maker</a>
 
