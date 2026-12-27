@@ -1,9 +1,15 @@
+
 {
   "version": 1,
   "include": [
-    "/api/*",
-    "/tools/*",
-    "/global-job-search.html"
+    "/*"
   ],
-  "exclude": []
+  "exclude": [
+    "/api/*",
+    "/css/*",
+    "/js/*",
+    "/images/*",
+    "/favicon.svg",
+    "/favicon.ico"
+  ]
 }
