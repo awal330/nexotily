@@ -1,9 +1,17 @@
 
 // Adds the global navigation, tool share box,
-// and Monetag In-Page Push script to HTML pages.
+// Monetag In-Page Push script and the central ad manager to HTML pages.
 
 const MONETAG_SCRIPT =
   '<script data-zone="12585850" src="https://nap5k.com/tag.min.js" async></script>';
+
+// Empty ad slots take no space. /js/ads.js marks filled slots with .ad-filled.
+const AD_STYLE =
+  '<style>.ad-slot:not(.ad-filled){display:none!important}' +
+  '.ad-slot.ad-filled{width:min(1100px,calc(100% - 32px));margin:18px auto;min-height:0}' +
+  '.ad-slot.ad-filled a{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;' +
+  'align-items:center;width:100%;padding:16px;font-size:14px;color:#155eef;text-transform:none}' +
+  '.ad-slot.ad-filled small{color:#667085;font-size:11px}</style>';
 
 export async function onRequest(context) {
   const response = await context.next();
@@ -25,6 +33,8 @@ export async function onRequest(context) {
   let hasNav = false;
   let hasShare = false;
   let hasMonetag = false;
+  let hasConfig = false;
+  let hasAds = false;
 
   const rewritten = new HTMLRewriter()
     .on('script[src="/js/global-nav.js"]', {
@@ -42,6 +52,16 @@ export async function onRequest(context) {
         hasMonetag = true;
       }
     })
+    .on('script[src="/js/config.js"]', {
+      element() {
+        hasConfig = true;
+      }
+    })
+    .on('script[src="/js/ads.js"]', {
+      element() {
+        hasAds = true;
+      }
+    })
     .on("header.site-header, header.legal-header", {
       element(el) {
         el.remove();
@@ -57,6 +77,7 @@ export async function onRequest(context) {
         if (!hasMonetag) {
           head.append(MONETAG_SCRIPT, { html: true });
         }
+        head.append(AD_STYLE, { html: true });
       }
     })
     .on("body", {
@@ -67,6 +88,18 @@ export async function onRequest(context) {
               '<script src="/js/global-nav.js" defer></script>',
               { html: true }
             );
+          }
+
+          // Loaded after global-nav.js so the header slot sits below the logo.
+          if (!hasAds) {
+            if (!hasConfig) {
+              end.before('<script src="/js/config.js" defer></script>', {
+                html: true
+              });
+            }
+            end.before('<script src="/js/ads.js" defer></script>', {
+              html: true
+            });
           }
 
           if (wantsShare && !hasShare) {
