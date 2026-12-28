@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <meta name="description" content="Generate relevant hashtags for Instagram, Facebook, TikTok, YouTube and X with Nexotily's free Hashtag Generator.">
-
   <meta name="theme-color" content="#155eef">
 
   <meta property="og:title" content="Free Hashtag Generator — Nexotily">
@@ -15,20 +14,16 @@
   <meta property="og:type" content="website">
 
   <link rel="canonical" href="https://nexotily.xyz/tools/hashtag-generator.html">
+  <link rel="stylesheet" href="/css/styles.css">
 
   <title>Hashtag Generator — Nexotily</title>
-
-  <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
 
   <header class="site-header">
     <a class="brand" href="/">
-      <img
-        src="/images/nexotily-logo.png"
-        alt="Nexotily"
-        class="brand-logo">
+      <img src="/images/nexotily-logo.png" alt="Nexotily" class="brand-logo">
     </a>
 
     <nav>
@@ -52,27 +47,10 @@
 
     <p>
       Generate relevant hashtags for Instagram, Facebook,
-      TikTok, YouTube and X. Discover useful hashtag ideas
-      for your social media content.
+      TikTok, YouTube and X.
     </p>
 
     <div id="toolApp"></div>
-
-    <div style="margin:24px 0;text-align:center;">
-      <button
-        id="shareToolBtn"
-        type="button"
-        style="padding:12px 24px;border:0;border-radius:8px;background:#155eef;color:#fff;font-size:15px;font-weight:600;cursor:pointer;">
-        Share This Tool
-      </button>
-
-      <p
-        id="shareStatus"
-        role="status"
-        aria-live="polite"
-        style="font-size:13px;margin-top:8px;">
-      </p>
-    </div>
 
     <p>
       <a class="secondary-btn" href="/">
@@ -87,12 +65,8 @@
   </div>
 
   <footer>
-
     <div class="footer-brand">
-      <img
-        src="/images/nexotily-logo.png"
-        alt="Nexotily"
-        class="brand-logo">
+      <img src="/images/nexotily-logo.png" alt="Nexotily" class="brand-logo">
     </div>
 
     <div class="footer-links">
@@ -105,7 +79,6 @@
     <small>
       © <span id="year"></span> Nexotily
     </small>
-
   </footer>
 
   <script src="/js/config.js"></script>
@@ -114,33 +87,6 @@
   <script>
     document.getElementById("year").textContent =
       new Date().getFullYear();
-
-    const shareButton = document.getElementById("shareToolBtn");
-    const shareStatus = document.getElementById("shareStatus");
-
-    shareButton.addEventListener("click", async () => {
-      const shareData = {
-        title: "Free Hashtag Generator — Nexotily",
-        text: "Generate relevant hashtags for your social media posts with Nexotily.",
-        url: window.location.href
-      };
-
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-        } else if (navigator.clipboard) {
-          await navigator.clipboard.writeText(shareData.url);
-          shareStatus.textContent = "Tool link copied successfully!";
-        } else {
-          shareStatus.textContent =
-            "Please copy this page link from your browser.";
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          shareStatus.textContent = "Unable to share right now.";
-        }
-      }
-    });
   </script>
 
 </body>
