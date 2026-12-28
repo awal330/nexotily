@@ -8,7 +8,7 @@ Responsive blue-and-white online utility hub for Cloudflare Pages.
 - Job search endpoint aggregating public feeds from Jobicy, Arbeitnow and Remotive.
 - AI writing endpoint using Cloudflare Workers AI binding `AI`.
 - Contact form endpoint using Resend; sends submissions to `freelancerawal22@gmail.com`.
-- Monetag ad placeholders/configuration; advertising is disabled until the publisher supplies approved script/zone details.
+- Central Monetag ad system: In-Page Push via `functions/_middleware.js`; page slots via `public/js/ads.js`, configured in `public/js/config.js`. New pages get slots automatically.
 
 ## Cloudflare Pages deployment
 - Framework preset: None
