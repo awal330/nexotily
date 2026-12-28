@@ -7,7 +7,13 @@ const MONETAG_SCRIPT =
 
 // Empty ad slots take no space. /js/ads.js marks filled slots with .ad-filled.
 const AD_STYLE =
-  '<style>.ad-slot:not(.ad-filled){display:none!important}' +
+  '<style>.ad-slot:not(.ad-filled):not(.ad-loading){display:none!important}' +
+  '.ad-slot.ad-box{display:block;width:min(1100px,calc(100% - 32px));min-height:0;' +
+  'margin:28px auto;padding:0;border:0;background:none;text-align:center;text-transform:none;clear:both}' +
+  '.ad-slot.ad-loading{height:0;margin:0 auto;overflow:hidden}' +
+  '.ad-box>small{display:block;margin-bottom:6px;color:#98a2b3;font-size:10px;letter-spacing:1px}' +
+  '.ad-frame{margin:0 auto;overflow:hidden}' +
+  '.ad-frame iframe{display:block;border:0;transform-origin:0 0}' +
   '.ad-slot.ad-filled{width:min(1100px,calc(100% - 32px));margin:18px auto;min-height:0}' +
   '.ad-slot.ad-filled a{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;' +
   'align-items:center;width:100%;padding:16px;font-size:14px;color:#155eef;text-transform:none}' +
