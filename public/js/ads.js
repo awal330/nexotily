@@ -1,4 +1,4 @@
-/* Nexotily central ad manager. Settings live in /js/config.js.
+/* Nexotily central ad manager (Monetag + Adsterra). Settings live in /js/config.js.
    - Creates any missing slot, so new pages need no ad markup.
    - Fills only slots that have a real value in config; empty slots stay hidden.
    - Never loads the same script twice or creates the same slot twice.
@@ -76,6 +76,95 @@
     return true;
   });
 
+  const adsterra = (window.NEXOTILY_CONFIG && window.NEXOTILY_CONFIG.adsterra) || {};
+
+  // A slot stays invisible while loading and disappears if no ad arrives.
+  const watch = (slot, hasAd) => {
+    slot.classList.add("ad-box", "ad-loading");
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (hasAd()) {
+        slot.classList.replace("ad-loading", "ad-filled");
+        clearInterval(timer);
+      } else if (++tries >= 40) {
+        slot.classList.remove("ad-loading");
+        slot.textContent = "";
+        clearInterval(timer);
+      }
+    }, 500);
+  };
+
+  const addLabel = slot => {
+    const label = document.createElement("small");
+    label.textContent = "Advertisement";
+    slot.appendChild(label);
+  };
+
+  let nativeUsed = false;
+
+  // Returns true when this slot belongs to the native banner.
+  const showNative = slot => {
+    const ad = adsterra.native;
+    if (!ad || !isHttps(ad.src) || !ad.containerId) return false;
+    if (nativeUsed || document.getElementById(ad.containerId)) return true;
+    nativeUsed = true;
+
+    const box = document.createElement("div");
+    box.id = ad.containerId;
+    const script = document.createElement("script");
+    script.async = true;
+    script.setAttribute("data-cfasync", "false");
+    script.setAttribute("fetchpriority", "high");
+    script.src = ad.src;
+
+    addLabel(slot);
+    slot.append(box, script);
+    watch(slot, () => box.childElementCount > 0);
+    return true;
+  };
+
+  // The banner code uses a global and document.write, so each copy gets its own frame.
+  const showBanner = slot => {
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const ad = (small && adsterra.mobileBanner) || adsterra.banner;
+    if (!ad || !isHttps(ad.src) || !ad.key) return false;
+
+    const options = JSON.stringify({
+      key: ad.key, format: "iframe", height: ad.height, width: ad.width, params: {}
+    });
+    const frame = document.createElement("iframe");
+    frame.title = "Advertisement";
+    frame.width = ad.width;
+    frame.height = ad.height;
+    frame.scrolling = "no";
+    frame.srcdoc =
+      '<!doctype html><body style="margin:0;overflow:hidden">' +
+      "<script>atOptions = " + options + ";<\/script>" +
+      '<script data-cfasync="false" src="' + encodeURI(ad.src) + '"><\/script>';
+
+    const holder = document.createElement("div");
+    holder.className = "ad-frame";
+    holder.appendChild(frame);
+    addLabel(slot);
+    slot.appendChild(holder);
+
+    const fit = () => {
+      const scale = Math.min(1, slot.clientWidth / ad.width) || 1;
+      holder.style.width = ad.width * scale + "px";
+      holder.style.height = ad.height * scale + "px";
+      frame.style.transform = "scale(" + scale + ")";
+    };
+
+    watch(slot, () => {
+      fit();
+      const doc = frame.contentDocument;
+      return Boolean(doc && doc.body && doc.body.querySelector("iframe, img, a, ins, video"));
+    });
+    window.addEventListener("resize", fit);
+    fit();
+    return true;
+  };
+
   // Fill slots. A slot without a valid value is left empty and stays hidden.
   const slots = config.slots || {};
 
@@ -83,6 +172,11 @@
     const ad = slots[slot.dataset.adSlot];
     slot.textContent = "";
     slot.classList.remove("ad-filled");
+
+    const type = adsterra.enabled && adsterra.slots && adsterra.slots[slot.dataset.adSlot];
+    if (type === "native" && showNative(slot)) return;
+    if (type === "banner" && showBanner(slot)) return;
+
     if (!config.enabled || !ad || !isHttps(ad.url)) return;
 
     const link = document.createElement("a");
