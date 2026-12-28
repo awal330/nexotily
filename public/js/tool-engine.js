@@ -50,75 +50,23 @@ case 'hashtag-generator': {
       </select>
     </label>
 
-    <p class="muted">Enter a topic or keyword to generate relevant hashtags for your selected platform.</p>
+    <p class="muted">Enter a topic to generate relevant social media hashtags.</p>
   `,btn('generateHashtags','Generate Hashtags'));
 
   const hashtagSets = {
-    ai:[
-      'AI','ArtificialIntelligence','MachineLearning','DeepLearning',
-      'GenerativeAI','AITools','FutureOfAI','TechInnovation',
-      'Automation','DataScience','DigitalTransformation'
-    ],
-    technology:[
-      'Technology','TechNews','Innovation','TechTrends',
-      'FutureTechnology','DigitalWorld','TechUpdates',
-      'Gadgets','SmartTechnology','EmergingTech'
-    ],
-    marketing:[
-      'DigitalMarketing','MarketingTips','SocialMediaMarketing',
-      'OnlineMarketing','ContentMarketing','MarketingStrategy',
-      'BrandBuilding','DigitalGrowth','MarketingIdeas'
-    ],
-    business:[
-      'Business','Entrepreneurship','SmallBusiness',
-      'BusinessGrowth','Startup','BusinessTips',
-      'SuccessMindset','Leadership','Innovation'
-    ],
-    travel:[
-      'Travel','TravelPhotography','TravelDiaries',
-      'ExploreTheWorld','TravelInspiration','Adventure',
-      'Wanderlust','BeautifulDestinations','TravelLife'
-    ],
-    food:[
-      'Food','Foodie','FoodLovers','FoodPhotography',
-      'Delicious','HomeCooking','FoodInspiration',
-      'Cooking','FoodBlog','Yummy'
-    ],
-    fitness:[
-      'Fitness','HealthyLifestyle','Workout',
-      'FitnessMotivation','Wellness','Exercise',
-      'ActiveLifestyle','HealthTips','StayActive'
-    ],
-    fashion:[
-      'Fashion','Style','FashionTrends','OutfitIdeas',
-      'FashionInspiration','StreetStyle','StyleInspiration',
-      'FashionDaily','OOTD','TrendingFashion'
-    ],
-    education:[
-      'Education','Learning','Knowledge','StudyTips',
-      'OnlineLearning','EducationMatters','StudentLife',
-      'LearnSomethingNew','SkillsDevelopment'
-    ],
-    photography:[
-      'Photography','PhotographyLovers','PhotoOfTheDay',
-      'PhotographyDaily','CreativePhotography',
-      'PhotoInspiration','CaptureTheMoment'
-    ],
-    gaming:[
-      'Gaming','Gamer','GamingCommunity','VideoGames',
-      'Gameplay','GamingLife','OnlineGaming',
-      'GameOn','GamingSetup'
-    ],
-    nature:[
-      'Nature','NaturePhotography','Wildlife',
-      'BeautifulNature','Earth','Environment',
-      'ExploreNature','NatureLovers','PlanetEarth'
-    ],
-    social:[
-      'SocialMedia','ContentCreator','CreatorCommunity',
-      'DigitalCreator','OnlineCommunity','ContentCreation',
-      'SocialMediaTips','CreativeContent'
-    ]
+    ai:['AI','ArtificialIntelligence','MachineLearning','DeepLearning','GenerativeAI','AITools','FutureOfAI','TechInnovation','Automation','DataScience','DigitalTransformation'],
+    technology:['Technology','TechNews','Innovation','TechTrends','FutureTechnology','DigitalWorld','TechUpdates','Gadgets','SmartTechnology','EmergingTech'],
+    marketing:['DigitalMarketing','MarketingTips','SocialMediaMarketing','OnlineMarketing','ContentMarketing','MarketingStrategy','BrandBuilding','DigitalGrowth','MarketingIdeas'],
+    business:['Business','Entrepreneurship','SmallBusiness','BusinessGrowth','Startup','BusinessTips','SuccessMindset','Leadership','Innovation'],
+    travel:['Travel','TravelPhotography','TravelDiaries','ExploreTheWorld','TravelInspiration','Adventure','Wanderlust','BeautifulDestinations','TravelLife'],
+    food:['Food','Foodie','FoodLovers','FoodPhotography','Delicious','HomeCooking','FoodInspiration','Cooking','FoodBlog','Yummy'],
+    fitness:['Fitness','HealthyLifestyle','Workout','FitnessMotivation','Wellness','Exercise','ActiveLifestyle','HealthTips','StayActive'],
+    fashion:['Fashion','Style','FashionTrends','OutfitIdeas','FashionInspiration','StreetStyle','StyleInspiration','FashionDaily','OOTD','TrendingFashion'],
+    education:['Education','Learning','Knowledge','StudyTips','OnlineLearning','EducationMatters','StudentLife','LearnSomethingNew','SkillsDevelopment'],
+    photography:['Photography','PhotographyLovers','PhotoOfTheDay','PhotographyDaily','CreativePhotography','PhotoInspiration','CaptureTheMoment'],
+    gaming:['Gaming','Gamer','GamingCommunity','VideoGames','Gameplay','GamingLife','OnlineGaming','GameOn','GamingSetup'],
+    nature:['Nature','NaturePhotography','Wildlife','BeautifulNature','Earth','Environment','ExploreNature','NatureLovers','PlanetEarth'],
+    social:['SocialMedia','ContentCreator','CreatorCommunity','DigitalCreator','OnlineCommunity','ContentCreation','SocialMediaTips','CreativeContent']
   };
 
   const platformTags = {
@@ -145,61 +93,40 @@ case 'hashtag-generator': {
     {keys:['creator','content','influencer','social media'],type:'social'}
   ];
 
-  const makeHashtags = (topic, platform, requestedCount) => {
-    const cleanTopic = topic.trim();
-    const normalized = cleanTopic.toLowerCase();
-
-    const words = cleanTopic
+  const makeHashtags = (topic,platform,count) => {
+    const normalized=topic.trim().toLowerCase();
+    const words=topic.trim()
       .normalize('NFKD')
       .replace(/[\u0300-\u036f]/g,'')
       .split(/[\s,;.!?()[\]{}"'`]+/)
       .map(w=>w.replace(/[^a-zA-Z0-9]/g,''))
       .filter(w=>w.length>1);
 
-    const compact = words.join('');
-    const topicHashtags = [];
+    const matching=topicMap.find(item=>item.keys.some(k=>normalized.includes(k)));
+    const category=matching?hashtagSets[matching.type]:[];
 
-    if(compact) topicHashtags.push(compact);
+    const general=['TrendingNow','ExploreMore','Inspiration','CreativeIdeas','DailyInspiration','DiscoverMore','Community','ShareYourStory','NewIdeas'];
 
-    if(words.length>1){
-      topicHashtags.push(words.join(''));
-      words.forEach(w=>topicHashtags.push(w));
-    }
-
-    const matching = topicMap.find(item =>
-      item.keys.some(key=>normalized.includes(key))
-    );
-
-    const category = matching ? hashtagSets[matching.type] : [];
-
-    const general = [
-      'TrendingNow','ExploreMore','Inspiration',
-      'CreativeIdeas','DailyInspiration','DiscoverMore',
-      'Community','ShareYourStory','NewIdeas'
-    ];
-
-    const platformSpecific = platformTags[platform] || [];
-
-    const combined = [
-      ...topicHashtags,
+    const combined=[
+      words.join(''),
+      ...words,
       ...category,
-      ...platformSpecific,
+      ...(platformTags[platform]||[]),
       ...general
     ];
 
-    const unique = [];
-    const seen = new Set();
-
-    combined.forEach(tag=>{
-      const cleaned = tag.replace(/[^a-zA-Z0-9]/g,'');
-      if(!cleaned) return;
-      const key=cleaned.toLowerCase();
-      if(seen.has(key)) return;
-      seen.add(key);
-      unique.push('#'+cleaned);
-    });
-
-    return unique.slice(0,Math.min(requestedCount,30));
+    const seen=new Set();
+    return combined
+      .map(tag=>tag.replace(/[^a-zA-Z0-9]/g,''))
+      .filter(tag=>{
+        if(!tag)return false;
+        const key=tag.toLowerCase();
+        if(seen.has(key))return false;
+        seen.add(key);
+        return true;
+      })
+      .map(tag=>'#'+tag)
+      .slice(0,Math.min(count,30));
   };
 
   run('generateHashtags',()=>{
@@ -207,17 +134,10 @@ case 'hashtag-generator': {
     const platform=input('hashtagPlatform');
     const count=Number(input('hashtagCount'))||15;
 
-    if(!topic){
-      say('Please enter a topic or keyword first.');
-      return;
-    }
+    if(!topic)return say('Please enter a topic or keyword first.');
 
     const hashtags=makeHashtags(topic,platform,count);
-
-    if(!hashtags.length){
-      say('Could not generate hashtags. Try another keyword.');
-      return;
-    }
+    if(!hashtags.length)return say('Could not generate hashtags. Try another keyword.');
 
     const platformNames={
       instagram:'Instagram',
@@ -228,41 +148,125 @@ case 'hashtag-generator': {
     };
 
     output.innerHTML=`
-      <div style="padding:15px;border:1px solid #dbe3ef;border-radius:12px;background:#f8fafc;margin-bottom:14px">
-        <strong style="display:block;margin-bottom:5px">Generated Hashtags</strong>
-        <span class="muted">${esc(platformNames[platform])} · ${hashtags.length} hashtags</span>
-      </div>
+      <style>
+        .nexo-hashtag-result{
+          width:100%;
+          box-sizing:border-box;
+          padding:16px;
+          border:1px solid #e2e8f0;
+          border-radius:14px;
+          background:#fff;
+        }
+        .nexo-hashtag-heading{
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:10px;
+          flex-wrap:wrap;
+          margin-bottom:14px;
+        }
+        .nexo-hashtag-heading strong{
+          font-size:16px;
+          color:#172b4d;
+        }
+        .nexo-hashtag-count{
+          font-size:12px;
+          color:#155eef;
+          background:#eff6ff;
+          border-radius:20px;
+          padding:5px 10px;
+        }
+        .nexo-hashtag-grid{
+          display:flex;
+          flex-wrap:wrap;
+          align-items:center;
+          gap:8px;
+          margin:0 0 18px;
+        }
+        .nexo-hashtag-chip{
+          display:inline-flex;
+          align-items:center;
+          justify-content:center;
+          min-height:34px;
+          padding:6px 11px;
+          border:1px solid #dbeafe;
+          border-radius:8px;
+          background:#f1f6ff;
+          color:#155eef;
+          font-size:13px;
+          font-weight:600;
+          line-height:1.3;
+          cursor:pointer;
+          overflow-wrap:anywhere;
+          max-width:100%;
+          box-sizing:border-box;
+        }
+        .nexo-hashtag-chip:hover{
+          background:#e0ecff;
+          border-color:#155eef;
+        }
+        .nexo-hashtag-copybox{
+          padding:13px;
+          border:1px solid #e2e8f0;
+          border-radius:10px;
+          background:#f8fafc;
+        }
+        .nexo-hashtag-copybox strong{
+          font-size:14px;
+          color:#172b4d;
+        }
+        .nexo-hashtag-text{
+          margin:10px 0 13px;
+          font-size:13px;
+          line-height:1.8;
+          color:#334155;
+          overflow-wrap:anywhere;
+        }
+        .nexo-hashtag-copybox .primary-btn{
+          width:100%;
+          max-width:230px;
+        }
+        @media(max-width:480px){
+          .nexo-hashtag-result{padding:12px}
+          .nexo-hashtag-grid{gap:7px}
+          .nexo-hashtag-chip{font-size:12px;padding:6px 9px}
+        }
+      </style>
 
-      <div id="hashtagList" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px">
-        ${hashtags.map((tag,index)=>`
-          <button type="button"
-            class="secondary-btn hashtag-copy"
-            data-index="${index}"
-            style="border-radius:20px;padding:9px 13px">
-            ${esc(tag)}
+      <section class="nexo-hashtag-result">
+        <div class="nexo-hashtag-heading">
+          <strong>Generated Hashtags</strong>
+          <span class="nexo-hashtag-count">${hashtags.length} Hashtags · ${esc(platformNames[platform])}</span>
+        </div>
+
+        <div class="nexo-hashtag-grid">
+          ${hashtags.map((tag,index)=>`
+            <button type="button"
+              class="nexo-hashtag-chip"
+              data-index="${index}"
+              title="Copy ${esc(tag)}">
+              ${esc(tag)}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="nexo-hashtag-copybox">
+          <strong>Copy-ready hashtags</strong>
+          <p class="nexo-hashtag-text">${esc(hashtags.join(' '))}</p>
+          <button type="button" class="primary-btn" id="copyAllHashtags">
+            Copy All Hashtags
           </button>
-        `).join('')}
-      </div>
+        </div>
 
-      <div style="padding:14px;background:#f1f5f9;border-radius:12px">
-        <strong>Copy-ready hashtags</strong>
-        <p id="hashtagText" style="line-height:1.9;overflow-wrap:anywhere;margin:9px 0">
-          ${esc(hashtags.join(' '))}
+        <p class="muted" style="font-size:12px;margin:12px 0 0">
+          Suggestions are generated from your topic. They are not verified live trending hashtags.
         </p>
-        <button type="button" class="primary-btn" id="copyAllHashtags">
-          Copy All Hashtags
-        </button>
-      </div>
-
-      <p class="muted" style="margin-top:13px">
-        Hashtags are generated from your topic and platform. Check relevance before publishing.
-        These are suggestions, not verified live trending hashtags.
-      </p>
+      </section>
     `;
 
     const copyText=async(text)=>{
       try{
-        if(navigator.clipboard && window.isSecureContext){
+        if(navigator.clipboard&&window.isSecureContext){
           await navigator.clipboard.writeText(text);
         }else{
           const temp=document.createElement('textarea');
@@ -273,7 +277,7 @@ case 'hashtag-generator': {
           temp.select();
           const success=document.execCommand('copy');
           temp.remove();
-          if(!success) throw Error('Copy failed');
+          if(!success)throw Error('Copy failed');
         }
         return true;
       }catch(e){
@@ -286,7 +290,7 @@ case 'hashtag-generator': {
       say(success?'All hashtags copied successfully.':'Could not copy. Please select and copy manually.');
     });
 
-    output.querySelectorAll('.hashtag-copy').forEach(button=>{
+    output.querySelectorAll('.nexo-hashtag-chip').forEach(button=>{
       button.addEventListener('click',async()=>{
         const tag=hashtags[Number(button.dataset.index)];
         const success=await copyText(tag);
