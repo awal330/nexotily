@@ -1,8 +1,12 @@
+
 name = "nexotily"
 compatibility_date = "2026-12-25"
 pages_build_output_dir = "./public"
 
-# In Cloudflare Pages dashboard, add a Workers AI binding named AI.
-# Do not add API keys to public files.
+# Cloudflare Workers AI binding
 [ai]
 binding = "AI"
+
+# Contact form email sender
+[vars]
+CONTACT_FROM = "Nexotily <contact@send.nexotily.xyz>"
