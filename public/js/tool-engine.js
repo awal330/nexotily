@@ -12,7 +12,7 @@ const input=(id)=>$('#'+id)?.value||'';
 const say=s=>status.textContent=s;
 const download=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 const textOut=s=>{output.textContent=s;};
-const canvasImage=(file,fn)=>{if(!file)return say('Please choose an image first.');const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);fn(c,x,im);URL.revokeObjectURL(url)};im.onerror=()=>say('Could not read this image.');im.src=url};
+const canvasImage=(file,fn)=>{if(!file)return say('Please choose an image first.');const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);fn(c,x,im);URL.revokeObjectURL(url)};im.onerror=()=>{URL.revokeObjectURL(url);say('Could not read this image.')};im.src=url};
 const fileField=(accept='*/*',multiple=false)=>`<label class="field-label">Choose file<input id="fileInput" type="file" accept="${accept}" ${multiple?'multiple':''}></label>`;
 const textField=()=>field('Enter text','sourceText','Type or paste your content here');
 const set=(html,buttons)=>{controls.innerHTML=html;actions.innerHTML=buttons||'';};
@@ -27,7 +27,6 @@ case 'hashtag-generator': {
       Topic or keyword
       <input id="hashtagTopic" type="text" placeholder="e.g. Artificial Intelligence, Travel, Fashion">
     </label>
-
     <label class="field-label" for="hashtagPlatform">
       Select social media platform
       <select id="hashtagPlatform">
@@ -38,7 +37,6 @@ case 'hashtag-generator': {
         <option value="x">X (Twitter)</option>
       </select>
     </label>
-
     <label class="field-label" for="hashtagCount">
       Number of hashtags
       <select id="hashtagCount">
@@ -49,7 +47,6 @@ case 'hashtag-generator': {
         <option value="30">30 Hashtags</option>
       </select>
     </label>
-
     <p class="muted">Enter a topic to generate relevant social media hashtags.</p>
   `,btn('generateHashtags','Generate Hashtags'));
 
@@ -104,7 +101,6 @@ case 'hashtag-generator': {
 
     const matching=topicMap.find(item=>item.keys.some(k=>normalized.includes(k)));
     const category=matching?hashtagSets[matching.type]:[];
-
     const general=['TrendingNow','ExploreMore','Inspiration','CreativeIdeas','DailyInspiration','DiscoverMore','Community','ShareYourStory','NewIdeas'];
 
     const combined=[
@@ -133,131 +129,41 @@ case 'hashtag-generator': {
     const topic=input('hashtagTopic').trim();
     const platform=input('hashtagPlatform');
     const count=Number(input('hashtagCount'))||15;
-
     if(!topic)return say('Please enter a topic or keyword first.');
 
     const hashtags=makeHashtags(topic,platform,count);
     if(!hashtags.length)return say('Could not generate hashtags. Try another keyword.');
 
-    const platformNames={
-      instagram:'Instagram',
-      facebook:'Facebook',
-      tiktok:'TikTok',
-      youtube:'YouTube',
-      x:'X'
-    };
+    const platformNames={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',x:'X'};
 
     output.innerHTML=`
       <style>
-        .nexo-hashtag-result{
-          width:100%;
-          box-sizing:border-box;
-          padding:16px;
-          border:1px solid #e2e8f0;
-          border-radius:14px;
-          background:#fff;
-        }
-        .nexo-hashtag-heading{
-          display:flex;
-          justify-content:space-between;
-          align-items:center;
-          gap:10px;
-          flex-wrap:wrap;
-          margin-bottom:14px;
-        }
-        .nexo-hashtag-heading strong{
-          font-size:16px;
-          color:#172b4d;
-        }
-        .nexo-hashtag-count{
-          font-size:12px;
-          color:#155eef;
-          background:#eff6ff;
-          border-radius:20px;
-          padding:5px 10px;
-        }
-        .nexo-hashtag-grid{
-          display:flex;
-          flex-wrap:wrap;
-          align-items:center;
-          gap:8px;
-          margin:0 0 18px;
-        }
-        .nexo-hashtag-chip{
-          display:inline-flex;
-          align-items:center;
-          justify-content:center;
-          min-height:34px;
-          padding:6px 11px;
-          border:1px solid #dbeafe;
-          border-radius:8px;
-          background:#f1f6ff;
-          color:#155eef;
-          font-size:13px;
-          font-weight:600;
-          line-height:1.3;
-          cursor:pointer;
-          overflow-wrap:anywhere;
-          max-width:100%;
-          box-sizing:border-box;
-        }
-        .nexo-hashtag-chip:hover{
-          background:#e0ecff;
-          border-color:#155eef;
-        }
-        .nexo-hashtag-copybox{
-          padding:13px;
-          border:1px solid #e2e8f0;
-          border-radius:10px;
-          background:#f8fafc;
-        }
-        .nexo-hashtag-copybox strong{
-          font-size:14px;
-          color:#172b4d;
-        }
-        .nexo-hashtag-text{
-          margin:10px 0 13px;
-          font-size:13px;
-          line-height:1.8;
-          color:#334155;
-          overflow-wrap:anywhere;
-        }
-        .nexo-hashtag-copybox .primary-btn{
-          width:100%;
-          max-width:230px;
-        }
-        @media(max-width:480px){
-          .nexo-hashtag-result{padding:12px}
-          .nexo-hashtag-grid{gap:7px}
-          .nexo-hashtag-chip{font-size:12px;padding:6px 9px}
-        }
+        .nexo-hashtag-result{width:100%;box-sizing:border-box;padding:16px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+        .nexo-hashtag-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+        .nexo-hashtag-heading strong{font-size:16px;color:#172b4d}
+        .nexo-hashtag-count{font-size:12px;color:#155eef;background:#eff6ff;border-radius:20px;padding:5px 10px}
+        .nexo-hashtag-grid{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+        .nexo-hashtag-chip{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 11px;border:1px solid #dbeafe;border-radius:8px;background:#f1f6ff;color:#155eef;font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+        .nexo-hashtag-chip:hover{background:#e0ecff;border-color:#155eef}
+        .nexo-hashtag-copybox{padding:13px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+        .nexo-hashtag-copybox strong{font-size:14px;color:#172b4d}
+        .nexo-hashtag-text{margin:10px 0 13px;font-size:13px;line-height:1.8;color:#334155;overflow-wrap:anywhere}
+        .nexo-hashtag-copybox .primary-btn{width:100%;max-width:230px}
+        @media(max-width:480px){.nexo-hashtag-result{padding:12px}.nexo-hashtag-grid{gap:7px}.nexo-hashtag-chip{font-size:12px;padding:6px 9px}}
       </style>
-
       <section class="nexo-hashtag-result">
         <div class="nexo-hashtag-heading">
           <strong>Generated Hashtags</strong>
           <span class="nexo-hashtag-count">${hashtags.length} Hashtags · ${esc(platformNames[platform])}</span>
         </div>
-
         <div class="nexo-hashtag-grid">
-          ${hashtags.map((tag,index)=>`
-            <button type="button"
-              class="nexo-hashtag-chip"
-              data-index="${index}"
-              title="Copy ${esc(tag)}">
-              ${esc(tag)}
-            </button>
-          `).join('')}
+          ${hashtags.map((tag,index)=>`<button type="button" class="nexo-hashtag-chip" data-index="${index}" title="Copy ${esc(tag)}">${esc(tag)}</button>`).join('')}
         </div>
-
         <div class="nexo-hashtag-copybox">
           <strong>Copy-ready hashtags</strong>
           <p class="nexo-hashtag-text">${esc(hashtags.join(' '))}</p>
-          <button type="button" class="primary-btn" id="copyAllHashtags">
-            Copy All Hashtags
-          </button>
+          <button type="button" class="primary-btn" id="copyAllHashtags">Copy All Hashtags</button>
         </div>
-
         <p class="muted" style="font-size:12px;margin:12px 0 0">
           Suggestions are generated from your topic. They are not verified live trending hashtags.
         </p>
@@ -280,9 +186,7 @@ case 'hashtag-generator': {
           if(!success)throw Error('Copy failed');
         }
         return true;
-      }catch(e){
-        return false;
-      }
+      }catch(e){return false}
     };
 
     $('#copyAllHashtags').addEventListener('click',async()=>{
@@ -300,7 +204,6 @@ case 'hashtag-generator': {
 
     say(`${hashtags.length} hashtags generated successfully.`);
   });
-
   break;
 }
 
@@ -359,7 +262,10 @@ case 'markdown-to-html':
     output.innerHTML=html;
     say('Basic Markdown preview generated.');
   });
-  run('copy',()=>navigator.clipboard.writeText(html).then(()=>say('HTML copied.')).catch(()=>say('Clipboard permission unavailable.')));
+  run('copy',()=>{
+    if(!navigator.clipboard)return say('Clipboard permission unavailable.');
+    navigator.clipboard.writeText(html).then(()=>say('HTML copied.')).catch(()=>say('Clipboard permission unavailable.'));
+  });
   break;
 
 case 'ai-email-writer':case 'paragraph-rewriter':case 'text-summarizer':case 'caption-generator':case 'blog-title-generator':
@@ -376,8 +282,9 @@ case 'ai-email-writer':case 'paragraph-rewriter':case 'text-summarizer':case 'ca
 case 'unit-converter':
   set(`<label class="field-label">Value<input id="val" type="number" value="1"></label><label class="field-label">Convert<input id="unitFrom" value="km"></label><label class="field-label">To<input id="unitTo" value="mile"></label>`,btn('convert','Convert'));
   run('convert',()=>{
-    const v=+input('val'),a=input('unitFrom').toLowerCase(),b=input('unitTo').toLowerCase(),u={m:1,km:1000,cm:.01,mm:.001,mile:1609.344,ft:.3048,inch:.0254,kg:1,g:.001,lb:.453592,l:1,ml:.001};
+    const v=Number(input('val')),a=input('unitFrom').toLowerCase().trim(),b=input('unitTo').toLowerCase().trim(),u={m:1,km:1000,cm:.01,mm:.001,mile:1609.344,ft:.3048,inch:.0254,kg:1,g:.001,lb:.453592,l:1,ml:.001};
     const kind=x=>['kg','g','lb'].includes(x)?'mass':['l','ml'].includes(x)?'volume':'length';
+    if(!Number.isFinite(v))return say('Enter a valid number.');
     if(!(a in u&&b in u)||kind(a)!==kind(b))return say('Supported groups: length (m, km, cm, mm, mile, ft, inch), mass (kg, g, lb), volume (l, ml).');
     textOut(`${v} ${a} = ${v*u[a]/u[b]} ${b}`);
   });
@@ -443,7 +350,9 @@ case 'video-format-info':
 case 'video-size-calculator':
   set(`<label class="field-label">Bitrate (Mbps)<input id="rate" type="number" value="8" min="0.01" step="0.1"></label><label class="field-label">Duration (minutes)<input id="mins" type="number" value="10" min="0.01"></label>`,btn('calc','Calculate'));
   run('calc',()=>{
-    const mb=+input('rate')*+input('mins')*60/8;
+    const rate=Number(input('rate')),mins=Number(input('mins'));
+    if(!Number.isFinite(rate)||!Number.isFinite(mins)||rate<=0||mins<=0)return say('Enter valid positive bitrate and duration values.');
+    const mb=rate*mins*60/8;
     textOut(`Estimated size: ${(mb/1000).toFixed(3)} GB (${mb.toFixed(1)} MB), excluding audio/container overhead.`);
   });
   break;
@@ -455,13 +364,14 @@ case 'video-metadata-viewer':
     const f=$('#fileInput').files[0];
     if(!f)return say('Choose a video file.');
     const v=document.createElement('video');
+    const url=URL.createObjectURL(f);
     v.preload='metadata';
     v.onloadedmetadata=()=>{
       textOut(`Name: ${f.name}\nSize: ${(f.size/1048576).toFixed(2)} MB\nType: ${f.type||'Unknown'}\nDuration: ${v.duration.toFixed(2)} seconds\nDimensions: ${v.videoWidth} × ${v.videoHeight}`);
-      URL.revokeObjectURL(v.src);
+      URL.revokeObjectURL(url);
     };
-    v.onerror=()=>say('This browser could not read video metadata.');
-    v.src=URL.createObjectURL(f);
+    v.onerror=()=>{URL.revokeObjectURL(url);say('This browser could not read video metadata.')};
+    v.src=url;
   });
   break;
 
@@ -472,7 +382,10 @@ case 'video-link-organizer':
     links=[...new Set(input('sourceText').split(/\n+/).map(s=>s.trim()).filter(s=>/^https?:\/\//i.test(s)))].sort();
     textOut(links.join('\n')||'No valid http/https links found.');
   });
-  run('copy',()=>navigator.clipboard.writeText(links.join('\n')).then(()=>say('Copied.')));
+  run('copy',()=>{
+    if(!navigator.clipboard)return say('Clipboard permission unavailable.');
+    navigator.clipboard.writeText(links.join('\n')).then(()=>say('Copied.')).catch(()=>say('Clipboard permission unavailable.'));
+  });
   break;
 
 case 'meta-tag-generator':case 'open-graph-preview':case 'schema-markup-generator':case 'sitemap-generator': {
@@ -482,6 +395,9 @@ case 'meta-tag-generator':case 'open-graph-preview':case 'schema-markup-generato
   set(fields,btn('make','Generate'));
   run('make',()=>{
     const url=input('url'),title=input('title'),desc=input('desc');
+    if(url){
+      try{new URL(url)}catch{return say('Enter a valid website URL.')}
+    }
     let s=slug==='sitemap-generator'
       ?`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${esc(url)}</loc></url></urlset>`
       :slug==='schema-markup-generator'
@@ -512,16 +428,21 @@ case 'qr-code-generator':
 
 case 'image-converter':case 'image-resizer':case 'image-compressor':case 'image-cropper':case 'favicon-generator':case 'background-remover':
   set(fileField('image/*'));
-  if(slug==='image-resizer')controls.insertAdjacentHTML('beforeend',`<label class="field-label">Width (px)<input id="w" type="number" value="800"></label><label class="field-label">Height (px)<input id="h" type="number" value="600"></label>`);
+  if(slug==='image-resizer')controls.insertAdjacentHTML('beforeend',`<label class="field-label">Width (px)<input id="w" type="number" value="800" min="1"></label><label class="field-label">Height (px)<input id="h" type="number" value="600" min="1"></label>`);
   if(slug==='image-compressor')controls.insertAdjacentHTML('beforeend',`<label class="field-label">JPEG quality<input id="quality" type="range" min="10" max="100" value="75"></label>`);
   if(slug==='image-cropper')controls.insertAdjacentHTML('beforeend',`<p>Center crop to a square.</p>`);
   if(slug==='background-remover')controls.insertAdjacentHTML('beforeend',`<label class="field-label">Background color to remove<input id="keyColor" type="color" value="#ffffff"></label><p class="muted">Basic color-key removal only; this is not AI subject detection.</p>`);
   actions.innerHTML=btn('process','Process image');
   run('process',()=>{
     const f=$('#fileInput').files[0];
+    if(!f)return say('Please choose an image first.');
+    if(slug==='image-resizer'){
+      const w=Number(input('w')),h=Number(input('h'));
+      if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>10000||h>10000)return say('Enter valid image dimensions between 1 and 10000 pixels.');
+    }
     canvasImage(f,(c,x,im)=>{
       if(slug==='image-resizer'){
-        const w=Math.max(1,+input('w')),h=Math.max(1,+input('h')),tmp=document.createElement('canvas');
+        const w=Number(input('w')),h=Number(input('h')),tmp=document.createElement('canvas');
         tmp.width=w;tmp.height=h;
         tmp.getContext('2d').drawImage(im,0,0,w,h);
         c.width=w;c.height=h;x=c.getContext('2d');x.drawImage(tmp,0,0);
@@ -535,7 +456,7 @@ case 'image-converter':case 'image-resizer':case 'image-compressor':case 'image-
         for(let i=0;i<d.data.length;i+=4)if(Math.abs(d.data[i]-r)<35&&Math.abs(d.data[i+1]-g)<35&&Math.abs(d.data[i+2]-b)<35)d.data[i+3]=0;
         x.putImageData(d,0,0);
       }
-      const mime=slug==='image-converter'?'image/png':slug==='favicon-generator'||slug==='background-remover'?'image/png':'image/jpeg',quality=slug==='image-compressor'?+input('quality')/100:.9;
+      const mime=slug==='image-converter'?'image/png':slug==='favicon-generator'||slug==='background-remover'?'image/png':'image/jpeg',quality=slug==='image-compressor'?Number(input('quality'))/100:.9;
       c.toBlob(blob=>{
         if(!blob)return say('Image export failed.');
         const previewURL=URL.createObjectURL(blob);
@@ -578,7 +499,10 @@ case 'image-to-pdf':case 'pdf-merger':case 'pdf-splitter':case 'pdf-to-image':ca
       }else if(slug==='pdf-splitter'){
         const src=await PDFDocument.load(await fs[0].arrayBuffer()),out=await PDFDocument.create(),range=(input('pages')||'1').split(',').flatMap(x=>{
           const m=x.trim().match(/^(\d+)(?:-(\d+))?$/);
-          return m?Array.from({length:Math.max(0,+((m[2]||m[1]))-(+m[1])+1)},(_,i)=>+m[1]+i-1):[];
+          if(!m)return [];
+          const start=Number(m[1]),end=Number(m[2]||m[1]);
+          if(start<1||end<start)return [];
+          return Array.from({length:end-start+1},(_,i)=>start+i-1);
         }).filter(n=>n>=0&&n<src.getPageCount());
         if(!range.length)throw Error('Enter valid page numbers, e.g. 1-3,5.');
         const p=await out.copyPages(src,[...new Set(range)]);
@@ -594,11 +518,12 @@ case 'image-to-pdf':case 'pdf-merger':case 'pdf-splitter':case 'pdf-to-image':ca
           c.width=vp.width;c.height=vp.height;
           await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
           const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
+          if(!blob)throw Error('Could not export page '+n);
           download(`pdf-page-${n}.png`,blob);
         }
         say(`${pdf.numPages} page image(s) exported.`);
       }else{
-        if(fs[0].type==='text/plain'||fs[0].name.endsWith('.txt'))textOut(await fs[0].text());
+        if(fs[0].type==='text/plain'||fs[0].name.toLowerCase().endsWith('.txt'))textOut(await fs[0].text());
         else if(fs[0].name.toLowerCase().endsWith('.pdf')){
           await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
           pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -640,16 +565,353 @@ case 'job-search':
       const r=await fetch('/api/jobs?q='+encodeURIComponent(input('q'))+'&location='+encodeURIComponent(input('loc'))),d=await r.json();
       if(!r.ok)throw Error(d.error||'Job search failed');
       output.innerHTML='';
-      d.jobs.forEach(j=>{
+      (d.jobs||[]).forEach(j=>{
         const a=document.createElement('a');
         a.href=j.url;a.target='_blank';a.rel='noopener';a.className='job-card';
         a.innerHTML=`<b>${esc(j.title)}</b><p>${esc(j.company)} · ${esc(j.location)} · ${esc(j.source)}</p><span>View job →</span>`;
         output.append(a);
       });
-      say(`${d.jobs.length} jobs found from ${d.sourcesAvailable} sources.`);
+      say(`${(d.jobs||[]).length} jobs found from ${d.sourcesAvailable} sources.`);
     }catch(e){say(e.message)}
   });
   break;
+
+/* =====================================
+   NEXOTILY — MORTGAGE CALCULATOR
+===================================== */
+
+case 'mortgage-calculator': {
+  const currencies = [
+    ['USD','US Dollar'],
+    ['GBP','British Pound'],
+    ['CAD','Canadian Dollar'],
+    ['AUD','Australian Dollar'],
+    ['BDT','Bangladeshi Taka'],
+    ['EUR','Euro'],
+    ['INR','Indian Rupee'],
+    ['NZD','New Zealand Dollar'],
+    ['CHF','Swiss Franc'],
+    ['SGD','Singapore Dollar'],
+    ['AED','UAE Dirham'],
+    ['SAR','Saudi Riyal'],
+    ['JPY','Japanese Yen'],
+    ['ZAR','South African Rand'],
+    ['MYR','Malaysian Ringgit'],
+    ['PKR','Pakistani Rupee']
+  ];
+
+  set(`
+    <div class="mortgage-form">
+      <div class="mortgage-form-heading">
+        <h2>Loan Details</h2>
+        <p>Enter your home loan information below.</p>
+      </div>
+
+      <label class="field-label" for="mortCurrency">
+        Currency
+        <select id="mortCurrency">
+          ${currencies.map(c=>`<option value="${c[0]}" ${c[0]==='USD'?'selected':''}>${c[0]} — ${c[1]}</option>`).join('')}
+        </select>
+      </label>
+
+      <div class="mortgage-input-grid">
+        <label class="field-label" for="mortPrice">
+          Home Price
+          <input id="mortPrice" type="number" min="0.01" step="any" value="300000" inputmode="decimal">
+        </label>
+
+        <label class="field-label" for="mortDown">
+          Down Payment
+          <input id="mortDown" type="number" min="0" step="any" value="60000" inputmode="decimal">
+        </label>
+
+        <label class="field-label" for="mortRate">
+          Annual Interest Rate (%)
+          <input id="mortRate" type="number" min="0" max="100" step="any" value="6.5" inputmode="decimal">
+        </label>
+
+        <label class="field-label" for="mortTerm">
+          Loan Term (Years)
+          <input id="mortTerm" type="number" min="1" max="50" step="1" value="30" inputmode="numeric">
+        </label>
+
+        <label class="field-label" for="mortTax">
+          Annual Property Tax
+          <input id="mortTax" type="number" min="0" step="any" value="3600" inputmode="decimal">
+        </label>
+
+        <label class="field-label" for="mortInsurance">
+          Annual Home Insurance
+          <input id="mortInsurance" type="number" min="0" step="any" value="1200" inputmode="decimal">
+        </label>
+      </div>
+
+      <div class="mortgage-note">
+        <strong>Currency note:</strong> All entered amounts must use the selected currency.
+        Changing the currency changes the display format only. It does not convert exchange rates.
+      </div>
+    </div>
+  `,`
+    <button class="primary-btn" id="mortCalculate" type="button">Calculate Mortgage</button>
+    <button class="secondary-btn" id="mortReset" type="button">Reset</button>
+  `);
+
+  const moneyFormat=(amount,code)=>{
+    try{
+      return new Intl.NumberFormat('en-US',{
+        style:'currency',
+        currency:code
+      }).format(amount);
+    }catch{
+      return `${code} ${amount.toFixed(2)}`;
+    }
+  };
+
+  const calculateMortgage=()=>{
+    const price=Number(input('mortPrice'));
+    const down=Number(input('mortDown'));
+    const annualRate=Number(input('mortRate'));
+    const years=Number(input('mortTerm'));
+    const annualTax=Number(input('mortTax'));
+    const annualInsurance=Number(input('mortInsurance'));
+    const currency=input('mortCurrency');
+
+    const values=[price,down,annualRate,years,annualTax,annualInsurance];
+
+    if(values.some(v=>!Number.isFinite(v))){
+      return say('Please enter valid numbers in all fields.');
+    }
+
+    if(price<=0){
+      return say('Home price must be greater than zero.');
+    }
+
+    if(down<0||down>=price){
+      return say('Down payment must be zero or more, but less than the home price.');
+    }
+
+    if(annualRate<0||annualRate>100){
+      return say('Interest rate must be between 0% and 100%.');
+    }
+
+    if(!Number.isInteger(years)||years<1||years>50){
+      return say('Loan term must be a whole number between 1 and 50 years.');
+    }
+
+    if(annualTax<0||annualInsurance<0){
+      return say('Property tax and insurance cannot be negative.');
+    }
+
+    if(!currencies.some(c=>c[0]===currency)){
+      return say('Please select a supported currency.');
+    }
+
+    const principal=price-down;
+    const months=years*12;
+    const monthlyRate=annualRate/1200;
+
+    let monthlyPI;
+
+    if(monthlyRate===0){
+      monthlyPI=principal/months;
+    }else{
+      const power=Math.pow(1+monthlyRate,months);
+      monthlyPI=principal*(monthlyRate*power)/(power-1);
+    }
+
+    if(!Number.isFinite(monthlyPI)||monthlyPI<=0){
+      return say('Unable to calculate this loan. Please check your inputs.');
+    }
+
+    const monthlyTax=annualTax/12;
+    const monthlyInsurance=annualInsurance/12;
+    const estimatedMonthly=monthlyPI+monthlyTax+monthlyInsurance;
+
+    // Calculate yearly amortization from the actual outstanding balance.
+    let balance=principal;
+    let totalPrincipalPaid=0;
+    let totalInterestPaid=0;
+    let schedule='';
+
+    for(let year=1;year<=years;year++){
+      let yearlyPrincipal=0;
+      let yearlyInterest=0;
+
+      for(let month=1;month<=12;month++){
+        if(balance<=0)break;
+
+        const interest=balance*monthlyRate;
+        const scheduledPrincipal=monthlyPI-interest;
+
+        // Final payment cannot exceed the remaining principal.
+        const principalPayment=Math.min(balance,Math.max(0,scheduledPrincipal));
+
+        balance=Math.max(0,balance-principalPayment);
+
+        yearlyPrincipal+=principalPayment;
+        yearlyInterest+=interest;
+      }
+
+      totalPrincipalPaid+=yearlyPrincipal;
+      totalInterestPaid+=yearlyInterest;
+
+      schedule+=`
+        <tr>
+          <td>${year}</td>
+          <td>${moneyFormat(yearlyPrincipal,currency)}</td>
+          <td>${moneyFormat(yearlyInterest,currency)}</td>
+          <td>${moneyFormat(balance,currency)}</td>
+        </tr>
+      `;
+    }
+
+    const downPercentage=(down/price)*100;
+    const totalPrincipalInterest=totalPrincipalPaid+totalInterestPaid;
+    const totalPropertyTax=annualTax*years;
+    const totalInsurance=annualInsurance*years;
+    const totalPayment=totalPrincipalInterest+totalPropertyTax+totalInsurance;
+    const totalInterest=totalInterestPaid;
+
+    output.innerHTML=`
+      <div class="mortgage-results">
+
+        <div class="mortgage-results-heading">
+          <span>ESTIMATED MONTHLY PAYMENT</span>
+          <strong>${moneyFormat(estimatedMonthly,currency)}</strong>
+          <small>Principal, interest, property tax and insurance</small>
+        </div>
+
+        <div class="mortgage-result-grid">
+
+          <div class="mortgage-result-card">
+            <span>Monthly Principal & Interest</span>
+            <strong>${moneyFormat(monthlyPI,currency)}</strong>
+          </div>
+
+          <div class="mortgage-result-card">
+            <span>Monthly Property Tax</span>
+            <strong>${moneyFormat(monthlyTax,currency)}</strong>
+          </div>
+
+          <div class="mortgage-result-card">
+            <span>Monthly Home Insurance</span>
+            <strong>${moneyFormat(monthlyInsurance,currency)}</strong>
+          </div>
+
+          <div class="mortgage-result-card">
+            <span>Loan Amount</span>
+            <strong>${moneyFormat(principal,currency)}</strong>
+          </div>
+
+          <div class="mortgage-result-card">
+            <span>Total Interest</span>
+            <strong>${moneyFormat(totalInterest,currency)}</strong>
+          </div>
+
+          <div class="mortgage-result-card">
+            <span>Total Estimated Payment</span>
+            <strong>${moneyFormat(totalPayment,currency)}</strong>
+          </div>
+
+        </div>
+
+        <div class="mortgage-breakdown">
+          <h3>Loan Overview</h3>
+
+          <div>
+            <span>Home Price</span>
+            <strong>${moneyFormat(price,currency)}</strong>
+          </div>
+
+          <div>
+            <span>Down Payment</span>
+            <strong>${moneyFormat(down,currency)} (${downPercentage.toFixed(2)}%)</strong>
+          </div>
+
+          <div>
+            <span>Loan Amount</span>
+            <strong>${moneyFormat(principal,currency)}</strong>
+          </div>
+
+          <div>
+            <span>Annual Interest Rate</span>
+            <strong>${annualRate.toFixed(3).replace(/\.?0+$/,'')}%</strong>
+          </div>
+
+          <div>
+            <span>Loan Term</span>
+            <strong>${years} years (${months} months)</strong>
+          </div>
+
+          <div>
+            <span>Total Principal Repaid</span>
+            <strong>${moneyFormat(totalPrincipalPaid,currency)}</strong>
+          </div>
+
+          <div>
+            <span>Total Interest Paid</span>
+            <strong>${moneyFormat(totalInterest,currency)}</strong>
+          </div>
+
+          <div>
+            <span>Total Property Tax</span>
+            <strong>${moneyFormat(totalPropertyTax,currency)}</strong>
+          </div>
+
+          <div>
+            <span>Total Home Insurance</span>
+            <strong>${moneyFormat(totalInsurance,currency)}</strong>
+          </div>
+        </div>
+
+        <div class="mortgage-schedule">
+          <h3>Yearly Amortization Summary</h3>
+          <p>Estimated principal and interest paid during each year.</p>
+
+          <div class="mortgage-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Principal</th>
+                  <th>Interest</th>
+                  <th>Remaining Balance</th>
+                </tr>
+              </thead>
+              <tbody>${schedule}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="mortgage-disclaimer">
+          These results are estimates based on the information entered.
+          They are not a lender quote. Actual payments may differ because
+          of closing costs, mortgage insurance, HOA fees, variable rates
+          and other charges not included in this calculation.
+        </p>
+
+      </div>
+    `;
+
+    say('Mortgage calculation completed successfully.');
+  };
+
+  run('mortCalculate',calculateMortgage);
+
+  run('mortReset',()=>{
+    $('#mortPrice').value='300000';
+    $('#mortDown').value='60000';
+    $('#mortRate').value='6.5';
+    $('#mortTerm').value='30';
+    $('#mortTax').value='3600';
+    $('#mortInsurance').value='1200';
+    $('#mortCurrency').value='USD';
+    output.innerHTML='';
+    say('Calculator has been reset.');
+  });
+
+  break;
+}
 
 default:
   textOut('This tool is not configured.');
@@ -657,10 +919,22 @@ default:
 
 function loadScript(src){
   return new Promise((resolve,reject)=>{
-    if(document.querySelector(`script[src="${src}"]`))return resolve();
-    const s=document.createElement('script');
-    s.src=src;s.onload=resolve;s.onerror=()=>reject(Error('Could not load required library'));
-    document.head.append(s);
+    const existing=[...document.scripts].find(s=>s.src===src);
+    if(existing){
+      if(existing.dataset.loaded==='true')return resolve();
+      if(existing.dataset.loading==='true'){
+        existing.addEventListener('load',resolve,{once:true});
+        existing.addEventListener('error',()=>reject(Error('Could not load required library')),{once:true});
+        return;
+      }
+    }
+
+    const s=existing||document.createElement('script');
+    s.src=src;
+    s.dataset.loading='true';
+    s.onload=()=>{s.dataset.loaded='true';delete s.dataset.loading;resolve()};
+    s.onerror=()=>{delete s.dataset.loading;reject(Error('Could not load required library'))};
+    if(!existing)document.head.append(s);
   });
 }
 })();
