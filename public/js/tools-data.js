@@ -6,7 +6,7 @@ window.NEXOTILY_TOOL_GROUPS = [
       {"name":"AI Email Writer","icon":"✉️","desc":"Draft clear professional emails.","slug":"ai-email-writer"},
       {"name":"Paragraph Rewriter","icon":"🔁","desc":"Rewrite text in a different style.","slug":"paragraph-rewriter"},
       {"name":"Text Summarizer","icon":"📝","desc":"Create a concise summary.","slug":"text-summarizer"},
-      {"name":"Social Media Caption Generator","icon":"📣","desc":"Generate social captions.","slug":"caption-generator"},  
+      {"name":"Social Media Caption Generator","icon":"📣","desc":"Generate social captions.","slug":"caption-generator"},
       {"name":"Hashtag Generator","icon":"#️⃣","desc":"Generate relevant hashtags for social media platforms.","slug":"hashtag-generator"},
       {"name":"Blog Title Generator","icon":"💡","desc":"Brainstorm blog titles.","slug":"blog-title-generator"},
       {"name":"Word Counter","icon":"🔢","desc":"Count words and reading time.","slug":"word-counter"},
@@ -76,6 +76,12 @@ window.NEXOTILY_TOOL_GROUPS = [
     "name": "Career",
     "tools": [
       {"name":"Career Portal","icon":"💼","desc":"Explore global job opportunities with advanced search and filters.","slug":"career-portal"}
+    ]
+  },
+  {
+    "name": "Financial Calculators",
+    "tools": [
+      {"name":"Mortgage Calculator","icon":"🏠","desc":"Calculate monthly mortgage payments, interest, property tax and home insurance.","slug":"mortgage-calculator"}
     ]
   }
 ];

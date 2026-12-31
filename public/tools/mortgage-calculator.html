@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate mortgage payments, interest costs, property tax, home insurance and loan amortization with Nexotily's free Mortgage Calculator.">
+  <meta name="keywords" content="mortgage calculator, home loan calculator, monthly mortgage payment, loan interest calculator, amortization calculator">
+  <meta name="theme-color" content="#155eef">
+  <title>Mortgage Calculator — Nexotily</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="canonical" href="https://nexotily.xyz/tools/mortgage-calculator">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/images/nexotily-logo.png" alt="Nexotily" class="brand-logo">
+    </a>
+    <nav>
+      <a href="/">All tools</a>
+      <a href="/about-us.html">About</a>
+      <a href="/contact-us.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="ad-slot" data-ad-slot="tool-top">
+    <span>Advertisement</span>
+  </div>
+
+  <main class="page-main mortgage-page">
+    <div class="tool-icon">🏡</div>
+    <div class="eyebrow">NEXOTILY FINANCIAL TOOL</div>
+    <h1>Mortgage Calculator</h1>
+    <p>
+      Estimate your monthly mortgage payment, interest costs and total
+      home loan expenses. Adjust your loan details to explore different
+      payment scenarios.
+    </p>
+
+    <div id="toolApp"></div>
+
+    <section class="mortgage-info">
+      <h2>How to Use the Mortgage Calculator</h2>
+      <p>
+        Enter the home price, down payment, annual interest rate and loan
+        term. You can also include annual property tax and home insurance
+        to estimate your total monthly housing payment.
+      </p>
+
+      <h2>How Mortgage Payments Are Calculated</h2>
+      <p>
+        This calculator uses the standard fixed-rate mortgage amortization
+        formula. The principal and interest portion is calculated using
+        the loan amount, monthly interest rate and total number of monthly
+        payments. Property tax and home insurance are added separately.
+      </p>
+
+      <h2>Important Currency Information</h2>
+      <p>
+        The currency selector changes the currency symbol and number
+        formatting only. It does not convert the entered amounts using
+        foreign exchange rates. All amounts must be entered in the
+        selected currency.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <details>
+        <summary>What is a mortgage payment?</summary>
+        <p>A mortgage payment is the regular payment made toward a home loan. It typically includes principal and interest, and may also include estimated property tax and insurance.</p>
+      </details>
+
+      <details>
+        <summary>Does this calculator include property tax?</summary>
+        <p>Yes. You can enter an estimated annual property tax amount. The calculator divides it by 12 and adds it to the estimated monthly payment.</p>
+      </details>
+
+      <details>
+        <summary>Does changing currency convert my loan amount?</summary>
+        <p>No. The currency selector only changes the display format. It does not perform foreign exchange conversion.</p>
+      </details>
+
+      <details>
+        <summary>What is loan amortization?</summary>
+        <p>Loan amortization is the process of paying off a loan through scheduled payments over time. Each payment covers interest and reduces the outstanding principal.</p>
+      </details>
+
+      <details>
+        <summary>Is this an official loan quote?</summary>
+        <p>No. Results are estimates based on the information entered. Actual lender payments may differ because of fees, taxes, insurance, loan terms and other conditions.</p>
+      </details>
+    </section>
+
+    <p><a class="secondary-btn" href="/">← Back to all tools</a></p>
+  </main>
+
+  <div class="ad-slot" data-ad-slot="tool-bottom">
+    <span>Advertisement</span>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <img src="/images/nexotily-logo.png" alt="Nexotily" class="brand-logo">
+    </div>
+    <div class="footer-links">
+      <a href="/about-us.html">About Us</a>
+      <a href="/contact-us.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+    </div>
+    <small>© <span id="year"></span> Nexotily</small>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script src="/js/config.js"></script>
+  <script src="/js/tool-engine.js"></script>
+</body>
+</html>
