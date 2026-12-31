@@ -7,8 +7,9 @@
 
   app.innerHTML = `
     <style>
-      .br-wrap{max-width:760px;margin:25px auto;padding:20px;
-        background:#fff;border:1px solid #e5eaf2;border-radius:16px}
+      .br-wrap{max-width:760px;margin:0 auto;padding:20px;
+        background:#fff;border:1px solid var(--line);border-radius:18px;
+        box-shadow:0 14px 40px #163d7610;text-align:center}
       .br-upload{display:block;padding:28px 15px;text-align:center;
         border:2px dashed #a9bde0;border-radius:13px;background:#f7faff;
         cursor:pointer}
@@ -39,8 +40,7 @@
     </style>
 
     <section class="br-wrap">
-      <h2>AI Background Remover</h2>
-      <p class="br-muted">
+            <p class="br-muted">
         Remove image backgrounds automatically with AI.
         Your image stays on your device.
       </p>
