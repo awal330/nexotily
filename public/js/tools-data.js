@@ -79,9 +79,11 @@ window.NEXOTILY_TOOL_GROUPS = [
     ]
   },
   {
-    "name": "Financial Calculators",
+    "name": "Calculators",
     "tools": [
-      {"name":"Mortgage Calculator","icon":"🏠","desc":"Calculate monthly mortgage payments, interest, property tax and home insurance.","slug":"mortgage-calculator"}
+      {"name":"Mortgage Calculator","icon":"🏠","desc":"Calculate monthly mortgage payments, interest, property tax and home insurance.","slug":"mortgage-calculator"},
+      {"name":"GPA Calculator","icon":"🎓","desc":"Calculate GPA and CGPA on 4.00 and 5.00 scales.","slug":"gpa-calculator"},
+      {"name":"Celsius to Fahrenheit","icon":"🌡️","desc":"Convert temperatures instantly, both ways.","slug":"celsius-to-fahrenheit"}
     ]
   }
 ];

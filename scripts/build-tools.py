@@ -218,9 +218,21 @@ TOOLS = [
    ["Choose a video.","Pick a resolution and quality.","Press Compress video and download."],
    [("Why must I keep the tab open?","The video is processed as it plays, and hidden tabs slow down."),("Is it good for long videos?","It works best for short clips, because it runs in real time.")],
    ["video-trimmer","video-size-calculator","video-metadata-viewer"]),
+ T("gpa-calculator","calc","🎓","GPA Calculator","GPA Calculator: GPA and CGPA",
+   "Calculate GPA and CGPA on the US 4.0, Bangladesh University 4.00 or SSC/HSC 5.00 scale.",
+   ["Choose your grading system.","Add each subject with its credits and grade.","Read your GPA instantly. Add a previous CGPA to get the new total."],
+   [("How is GPA calculated?","Each grade point is multiplied by the subject credits, the results are added, and the total is divided by the total credits."),("How does the SSC and HSC 4th subject count?","Only its points above 2.00 are added, the total is divided by the number of main subjects, and the highest GPA is 5.00."),("Will this match my official result?","Schools and universities can use different scales and rules, so check yours. The official result always comes first.")],
+   ["celsius-to-fahrenheit","unit-converter","mortgage-calculator"], "Everything runs in your browser."),
+ T("celsius-to-fahrenheit","calc","🌡️","Celsius to Fahrenheit","Celsius to Fahrenheit Converter",
+   "Convert Celsius to Fahrenheit and back instantly, with the formula, Kelvin and a quick chart.",
+   ["Type a value in either box.","The other box updates as you type.","Use the ± button for temperatures below zero."],
+   [("What is the formula for Celsius to Fahrenheit?","Multiply by 9, divide by 5, then add 32."),("How do I convert Fahrenheit to Celsius?","Subtract 32, multiply by 5, then divide by 9."),("At what temperature are both equal?","At minus 40 degrees.")],
+   ["unit-converter","gpa-calculator","mortgage-calculator"], "Everything runs in your browser."),
 ]
 
 BY = {t["slug"]: t for t in TOOLS}
+# Hand-written pages that other pages may link to.
+BY["mortgage-calculator"] = {"icon": "🏠", "name": "Mortgage Calculator"}
 e = lambda s: html.escape(s, quote=True)
 
 def page(t):

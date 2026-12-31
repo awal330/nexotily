@@ -79,3 +79,18 @@ body.tp{background:#f6f8fd}
 .tp-back{text-align:center;margin-top:22px}
 .tp [hidden]{display:none!important}
 @media(max-width:560px){.tp-card{padding:15px}.tp-actions>.tp-btn{flex:1 1 auto}.tp-info section{padding:16px}}
+.calc-hero{text-align:center;border-radius:16px;padding:20px 16px;background:linear-gradient(135deg,#eef4ff,#eafcff);border:1px solid #dbe7ff;display:grid;gap:6px}
+.calc-hero .gpa-value{font-size:56px;line-height:1.1;color:var(--blue);letter-spacing:-2px}
+.calc-hero .temp-answer{font-size:clamp(24px,7vw,36px);color:var(--ink);overflow-wrap:anywhere}
+.calc-hero small{color:var(--muted)}
+.gpa-rows{display:grid;gap:9px}
+.gpa-row{display:grid;grid-template-columns:minmax(0,1fr) 76px 132px 40px;gap:8px}
+.gpa-row input,.gpa-row select{min-width:0;width:100%;min-height:44px;padding:8px 10px;border:1px solid #d5deee;border-radius:10px;background:#fff;font:inherit;font-size:15px}
+.gpa-row .tp-btn{padding:0}
+.no-credit .gpa-row{grid-template-columns:minmax(0,1fr) 132px 40px}
+.no-credit .gpa-row input[type=number]{display:none}
+.gpa-guide summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+.temp-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.temp-grid input{font-size:26px!important;font-weight:700!important;text-align:center;min-height:64px!important}
+.temp-equals{font-size:24px;color:var(--blue);padding-bottom:18px}
+@media(max-width:480px){.gpa-row{grid-template-columns:minmax(0,1fr) 58px 108px 36px;gap:6px}.no-credit .gpa-row{grid-template-columns:minmax(0,1fr) 110px 36px}.temp-grid{grid-template-columns:1fr}.temp-equals{text-align:center;padding:0;transform:rotate(90deg)}}
