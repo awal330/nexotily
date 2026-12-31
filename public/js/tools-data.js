@@ -29,14 +29,14 @@ window.NEXOTILY_TOOL_GROUPS = [
   {
     "name": "Image & Design",
     "tools": [
-      {"name":"Image Converter","icon":"🔄","desc":"Convert common image formats.","slug":"image-converter"},
+      {"name":"Image Converter","icon":"🔄","desc":"Convert HEIC, JPG, PNG and WebP images.","slug":"image-converter"},
       {"name":"Image Resizer","icon":"📐","desc":"Resize images for your needs.","slug":"image-resizer"},
       {"name":"Image Compressor","icon":"🗜️","desc":"Reduce image file size.","slug":"image-compressor"},
-      {"name":"Background Remover","icon":"✨","desc":"Prepare images for background removal.","slug":"background-remover"},
+      {"name":"Background Remover","icon":"✨","desc":"Remove photo backgrounds with AI.","slug":"background-remover"},
       {"name":"Image Cropper","icon":"✂️","desc":"Crop an image.","slug":"image-cropper"},
-      {"name":"QR Code Generator","icon":"▦","desc":"Create QR codes from text or links.","slug":"qr-code-generator"},
+      {"name":"QR Code Generator","icon":"▦","desc":"QR codes for links, Wi-Fi and more.","slug":"qr-code-generator"},
       {"name":"Color Picker","icon":"🎨","desc":"Explore and copy color values.","slug":"color-picker"},
-      {"name":"Favicon Generator","icon":"🔷","desc":"Prepare a favicon from an image.","slug":"favicon-generator"}
+      {"name":"Favicon Generator","icon":"🔷","desc":"Make favicon.ico and app icons.","slug":"favicon-generator"}
     ]
   },
   {
@@ -44,7 +44,7 @@ window.NEXOTILY_TOOL_GROUPS = [
     "tools": [
       {"name":"Meta Tag Generator","icon":"🏷️","desc":"Create basic SEO meta tags.","slug":"meta-tag-generator"},
       {"name":"Open Graph Preview","icon":"🌐","desc":"Draft social sharing metadata.","slug":"open-graph-preview"},
-      {"name":"Sitemap Generator","icon":"🗺️","desc":"Create a sitemap template.","slug":"sitemap-generator"},
+      {"name":"Sitemap Generator","icon":"🗺️","desc":"Build a sitemap.xml from your URLs.","slug":"sitemap-generator"},
       {"name":"Schema Markup Generator","icon":"🧩","desc":"Build structured data templates.","slug":"schema-markup-generator"},
       {"name":"HTML Minifier","icon":"📦","desc":"Minify HTML source.","slug":"html-minifier"},
       {"name":"CSS Minifier","icon":"🎯","desc":"Minify CSS source.","slug":"css-minifier"},
@@ -61,9 +61,9 @@ window.NEXOTILY_TOOL_GROUPS = [
       {"name":"Video File Size Calculator","icon":"🧮","desc":"Estimate video storage size.","slug":"video-size-calculator"},
       {"name":"Video Metadata Viewer","icon":"🎬","desc":"Inspect browser-readable media metadata.","slug":"video-metadata-viewer"},
       {"name":"Video Link Organizer","icon":"🔖","desc":"Organize video links locally.","slug":"video-link-organizer"},
-      {"name":"Universal Video Downloader","icon":"📥","desc":"Check and download supported video files from authorized direct URLs.","slug":"universal-video-downloader"},
+      {"name":"Universal Video Downloader","icon":"📥","desc":"Save videos from direct file links you may download.","slug":"universal-video-downloader"},
       {"name":"Video Trimmer","icon":"✂️","desc":"Trim video clips and download the selected portion.","slug":"video-trimmer"},
-      {"name":"Video Compressor","icon":"🗜️","desc":"Compress video files and download a smaller WebM version.","slug":"video-compressor"}
+      {"name":"Video Compressor","icon":"🗜️","desc":"Make short videos smaller in your browser.","slug":"video-compressor"}
     ]
   },
   {
