@@ -29,6 +29,9 @@ window.NEXOTILY_TOOL_GROUPS = [
   {
     "name": "Image & Design",
     "tools": [
+      {"name":"Compress Image to KB","icon":"🎯","desc":"Get a photo under 20, 50 or 100 KB.","slug":"compress-image-to-kb"},
+      {"name":"Job Photo & Signature Resizer","icon":"🪪","desc":"Exact pixels and KB for job applications.","slug":"job-photo-signature-resizer"},
+      {"name":"Passport & Visa Photo Maker","icon":"🛂","desc":"Passport photos with printable sheets.","slug":"passport-photo-maker"},
       {"name":"Image Converter","icon":"🔄","desc":"Convert HEIC, JPG, PNG and WebP images.","slug":"image-converter"},
       {"name":"Image Resizer","icon":"📐","desc":"Resize images for your needs.","slug":"image-resizer"},
       {"name":"Image Compressor","icon":"🗜️","desc":"Reduce image file size.","slug":"image-compressor"},
