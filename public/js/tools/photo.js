@@ -207,18 +207,60 @@
     ctx.putImageData(data, 0, 0);
   };
 
+  // Adds a JPEG comment so a very small file still meets a form's minimum size. The picture is unchanged.
+  const padTo = async (blob, minBytes) => {
+    if (blob.size >= minBytes) return blob;
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const at = bytes[3] === 0xE0 ? 4 + (bytes[4] << 8 | bytes[5]) : 2;
+    const parts = [bytes.subarray(0, at)];
+    for (let need = minBytes - blob.size; need > 0;) {
+      const length = Math.min(65000, Math.max(1, need - 4));
+      const comment = new Uint8Array(length + 4).fill(32);
+      comment.set([0xFF, 0xFE, (length + 2) >> 8, (length + 2) & 255]);
+      parts.push(comment);
+      need -= comment.length;
+    }
+    parts.push(bytes.subarray(at));
+    return new Blob(parts, { type: 'image/jpeg' });
+  };
+
+  // [width, height, maximum KB, minimum KB]
+  const GENERAL = { name: 'General passport size', photo: [413, 531, 100, 0], sign: [300, 100, 50, 0],
+    note: 'We have no confirmed official size for this country. These are common starting values, so change them to match your form.' };
+  const NO_PHOTO = { ...GENERAL, note: 'Job applications here usually do not ask for a photo, so add one only if the employer requests it. These are common starting values.' };
+  const FORMS = {
+    BD: [{ name: 'Government jobs (Teletalk)', photo: [300, 300, 100, 0], sign: [300, 80, 60, 0], note: 'Check your job circular before you upload.' }],
+    IN: [
+      { name: 'IBPS bank exams', photo: [200, 230, 50, 20], sign: [140, 60, 20, 10], note: 'Based on the IBPS notification. Check the current one before you apply.' },
+      { name: 'SSC exams (signature)', photo: [413, 531, 100, 0], sign: [472, 157, 20, 10], note: 'SSC takes your photo live in the application form, so only the signature is uploaded.' },
+      { name: 'UPSC exams', photo: [413, 531, 200, 20], sign: [450, 450, 100, 20], note: 'UPSC asks for three signatures, one below another, in a single image. It may also ask for a live photo. Check the current instructions.' }
+    ],
+    PK: [
+      { name: 'PPSC (Punjab)', photo: [413, 531, 25, 0], sign: [300, 100, 25, 0], note: 'The photo limit follows published PPSC guidance. The signature values are a general default. Check your advertisement.' },
+      { name: 'FPSC (Federal)', photo: [413, 531, 30, 0], sign: [300, 100, 30, 0], note: 'Values reported by third parties, not confirmed by us. Check the FPSC portal.' }
+    ],
+    NP: [{ name: 'Lok Sewa (PSC)', photo: [350, 450, 50, 0], sign: [350, 150, 50, 0], note: 'Commonly used values, not confirmed official ones. Check the notice on psc.gov.np.' }],
+    US: [NO_PHOTO], GB: [NO_PHOTO], CA: [NO_PHOTO], AU: [NO_PHOTO], NZ: [NO_PHOTO], IE: [NO_PHOTO]
+  };
+  const CODES = ('AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW').split(' ');
+  const countryList = () => {
+    let names = null;
+    try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch { /* older browsers show codes */ }
+    return CODES.map(code => [code, names ? names.of(code) : code]).sort((a, b) => a[1].localeCompare(b[1]));
+  };
+
   tool('job-photo-signature-resizer', ui => {
-    const PRESETS = {
-      bd: { photo: [300, 300, 100], sign: [300, 80, 60] },
-      custom: null
-    };
-    const preset = ui.select('Requirement', [['bd', 'Bangladesh government jobs (Teletalk)'], ['custom', 'Custom size']]);
-    ui.row(preset);
-    const part = (title, file, [width, height, kb], isSign) => {
+    const country = ui.select('Country', [['', 'Any country (custom size)'], ...countryList()]);
+    const form = ui.select('Form or exam', [['0', GENERAL.name]]);
+    const note = h('small', { class: 'tp-hint' });
+    ui.row(country, form);
+    ui.add(note);
+    const part = (title, file, [width, height, kb, min], isSign) => {
       ui.add(h('strong', {}, title));
       const view = framer(ui, title + ' preview');
       const w = pixelInput(ui, 'Width (px)', width), ht = pixelInput(ui, 'Height (px)', height);
       const limit = ui.input('Maximum size (KB)', { type: 'number', value: String(kb), min: '5', max: '10240' });
+      const least = ui.input('Minimum size (KB)', { type: 'number', value: String(min), min: '0', max: '10240' });
       const clean = h('input', { type: 'checkbox', checked: true });
       const reshape = () => { const a = w.control.valueAsNumber, b = ht.control.valueAsNumber; if (a >= 20 && b >= 20) view.shape(a, b); };
       [w, ht].forEach(f => f.control.addEventListener('input', reshape));
@@ -229,26 +271,44 @@
         ui.clear();
       } });
       ui.add(view.box);
-      ui.row(w, ht, limit);
+      ui.row(w, ht);
+      ui.row(least, limit);
       if (isSign) ui.add(h('label', { class: 'tp-check' }, clean, 'Make the paper background white'));
       ui.actions(ui.button(`Create ${title.toLowerCase()}`, async () => {
         const canvas = view.render(pixels(w), pixels(ht));
         if (isSign && clean.checked) cleanPaper(canvas);
-        const blob = await fit(canvas, maxBytesFrom(limit), .05, .95);
+        const max = maxBytesFrom(limit), low = Math.ceil((least.control.valueAsNumber || 0) * 1024);
+        if (low < 0 || low > max) throw Error('The minimum size must be between 0 and the maximum size.');
+        let blob = await fit(canvas, max, .05, .95);
         if (!blob) throw Error('These pixel dimensions cannot fit in that size. Raise the KB limit.');
+        if (blob.size < low) blob = await padTo(await fit(canvas, max, .05, 1), low);
         ui.out.querySelector(`[data-part="${file}"]`)?.remove();
         const list = h('ul', { class: 'tp-files', 'data-part': file }, fileItem(`${file}-${canvas.width}x${canvas.height}.jpg`, blob, `${canvas.width}×${canvas.height} px · ${size(blob.size)}`));
         ui.out.append(list);
         ui.say(`${title} ready. It is listed at the bottom.`, 'ok');
       }));
-      return ([a, b, c]) => { w.control.value = a; ht.control.value = b; limit.control.value = c; reshape(); };
+      return ([a, b, c, d]) => {
+        w.control.value = a; ht.control.value = b; limit.control.value = c; least.control.value = d;
+        reshape();
+        ui.out.querySelector(`[data-part="${file}"]`)?.remove();
+      };
     };
-    const setPhoto = part('Photo', 'photo', PRESETS.bd.photo, false);
-    const setSign = part('Signature', 'signature', PRESETS.bd.sign, true);
-    preset.control.addEventListener('change', () => {
-      const chosen = PRESETS[preset.control.value];
-      if (chosen) { setPhoto(chosen.photo); setSign(chosen.sign); }
+    const setPhoto = part('Photo', 'photo', GENERAL.photo, false);
+    const setSign = part('Signature', 'signature', GENERAL.sign, true);
+    const forms = () => FORMS[country.control.value] || [GENERAL];
+    const apply = () => {
+      const chosen = forms()[Number(form.control.value)] || forms()[0];
+      setPhoto(chosen.photo);
+      setSign(chosen.sign);
+      note.textContent = country.control.value ? chosen.note : 'Choose your country, or type the pixels and KB from your application form.';
+      ui.say('');
+    };
+    country.control.addEventListener('change', () => {
+      form.control.replaceChildren(...forms().map((f, i) => h('option', { value: String(i) }, f.name)));
+      apply();
     });
+    form.control.addEventListener('change', apply);
+    apply();
   });
 
   // ---------- 3. Passport and visa photo ----------
